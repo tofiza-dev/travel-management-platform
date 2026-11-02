@@ -8,8 +8,8 @@ import { X, Phone, User } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { CONTACT } from "@/lib/config/contact";
 
-// Flights points at a route with no page behind it — see
-// lib/config/features.ts — so it 404s until the real booking flow ships.
+// While flights are off (lib/config/features.ts), /flights shows the
+// ticketing desk: flights are booked by phone or email for now.
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/hotels/search", label: "Hotels" },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Bus, Plane, TrainFront } from "lucide-react";
 import { GETTING_THERE, MONTHS, SEASON_TIERS, type SeasonTier } from "@/lib/content/coxs-bazar";
@@ -139,7 +140,11 @@ export default function PlanTrip() {
               })}
             </Stagger>
             <p className="mt-4 text-xs text-slate-400">
-              Times are typical, not guaranteed. Tofiza books your stay only — flights are not on sale yet.
+              Times are typical, not guaranteed. Need a flight? Our ticketing desk books it — see the{" "}
+              <Link href="/flights" className="underline underline-offset-2 hover:text-slate-600">
+                Flights page
+              </Link>
+              .
             </p>
           </div>
         </div>

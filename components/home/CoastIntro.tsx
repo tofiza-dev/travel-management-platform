@@ -50,7 +50,7 @@ export default function CoastIntro() {
                 Kolatoli behind it.
               </p>
               <p className="mt-4 text-base leading-relaxed text-slate-500 max-w-xl">
-                More coast, more cities, and flights will follow. Until they do, we would rather do
+                More coast and more cities will follow. Until they do, we would rather do
                 one place properly than many places halfway.
               </p>
             </Reveal>

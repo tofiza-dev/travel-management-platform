@@ -207,7 +207,8 @@ export const PROMISES: { icon: PromiseIcon; title: string; body: string }[] = [
 
 /**
  * Guest-facing answers. Keep these true to what the platform actually does —
- * hotels are live in Cox's Bazar, flights are not — and route every enquiry to
+ * hotels are live in Cox's Bazar, flights are booked by phone or email through
+ * the ticketing desk, not online — and route every enquiry to
  * the single support address in lib/config/contact.ts.
  */
 export const faqs: FAQ[] = [
@@ -262,8 +263,7 @@ export const faqs: FAQ[] = [
   {
     id: "faq-009",
     question: "Can I book flights on Tofiza?",
-    answer:
-      "Not yet. Hotel booking is live in Cox's Bazar, and flights are in progress — the Flight tab on the homepage will open for bookings once airline fares and ticketing are in place. Nothing on the site can currently be booked as a flight.",
+    answer: `Yes, through our ticketing desk rather than online. Call ${CONTACT.ticketing.phone} or email ${CONTACT.ticketing.email} with your route, dates and passengers, and our team will quote fares and issue your ticket. Online flight booking will follow.`,
   },
   {
     id: "faq-010",

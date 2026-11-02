@@ -114,8 +114,8 @@ export default async function Footer() {
             <p className="text-brand-200 text-sm leading-relaxed max-w-xs">
               Tofiza books verified beachside stays in Cox&apos;s Bazar — live rates,
               a room held while you pay, and a team in Kolatoli if anything needs
-              sorting. More destinations and flights will follow; for now we do
-              one place properly.
+              sorting. Flights are booked by our ticketing desk. More destinations
+              will follow; for now we do one place properly.
             </p>
             <div className="space-y-2">
               <a

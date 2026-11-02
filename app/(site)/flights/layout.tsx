@@ -5,7 +5,7 @@ import FlightsComingSoon from "@/components/flights/FlightsComingSoon";
 export const metadata: Metadata = {
   title: "Flights · Tofiza",
   description:
-    "Flight booking on Tofiza is not open yet. Hotels are live across Bangladesh and beyond.",
+    "Book domestic and international flights with Tofiza's ticketing desk by phone or email.",
 };
 
 /**

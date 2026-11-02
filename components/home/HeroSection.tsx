@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Plane, Building2, FileText, TreePalm, Clock } from "lucide-react";
 import FlightSearchForm from "./FlightSearchForm";
 import HotelSearchForm from "./HotelSearchForm";
+import FlightDesk from "@/components/flights/FlightDesk";
 import { FEATURES } from "@/lib/config/features";
 import { LAUNCH } from "@/lib/config/launch";
 
@@ -78,8 +79,8 @@ export default function HeroSection({ cities = [] }: { cities?: string[] }) {
         {/* Search / coming-soon card */}
         <div className="w-full bg-white rounded-2xl shadow-2xl overflow-visible">
           {activeTab === "hotel" && <HotelSearchForm cities={cities} defaultDestination={LAUNCH.city} />}
-          {activeTab === "flight" && FEATURES.flights && <FlightSearchForm />}
-          {!LIVE.includes(activeTab) && (
+          {activeTab === "flight" && (FEATURES.flights ? <FlightSearchForm /> : <FlightDesk />)}
+          {!LIVE.includes(activeTab) && activeTab !== "flight" && (
             <div className="flex flex-col items-center justify-center text-center py-16 px-6">
               <div className="w-14 h-14 rounded-full bg-brand-50 flex items-center justify-center mb-4">
                 <Clock size={26} className="i-tock text-brand-500" />

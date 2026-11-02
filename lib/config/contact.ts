@@ -14,6 +14,16 @@ export const CONTACT = {
   /** Dialable form, for `tel:` links. */
   phoneE164: "+8801931113300",
   address: "Gulshan, Dhaka 1212, Bangladesh",
+  /**
+   * Flight ticketing desk. Flights are booked by hand over the phone or by
+   * email until the online flow ships — see lib/config/features.ts.
+   */
+  ticketing: {
+    email: "ticketing@tofiza.com",
+    /** As written for an international caller. */
+    phone: "+880 1931-113300",
+    phoneE164: "+8801931113300",
+  },
   /** Where guests can walk in. The launch city's on-the-ground office. */
   localOffice: {
     name: "Tofiza Tours & Travels Office",
