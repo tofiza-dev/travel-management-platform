@@ -41,7 +41,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
         labelAction={
           <Link
             href="/auth/forgot-password"
-            className="text-xs text-brand-600 hover:text-brand-700 font-medium"
+            className="text-xs text-brand-600 hover:text-brand-700 font-medium underline-offset-2 hover:underline"
           >
             Forgot password?
           </Link>

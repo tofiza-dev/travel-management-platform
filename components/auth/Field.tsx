@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Eye, EyeOff, type LucideIcon } from "lucide-react";
+import { AlertCircle, CheckCircle2, Eye, EyeOff, type LucideIcon } from "lucide-react";
 
 export function Field({
   label,
@@ -43,18 +43,21 @@ export function Field({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-1.5">
-        <label htmlFor={id} className="text-xs font-semibold text-slate-600">
+      <div className="flex items-center justify-between mb-2">
+        <label htmlFor={id} className="text-[13px] font-medium text-slate-700 tracking-tight">
           {label}
         </label>
         {labelAction}
       </div>
-      <div className="relative">
+      <div className="group relative">
         {Icon && (
           <Icon
-            size={16}
+            size={17}
+            strokeWidth={1.75}
             aria-hidden="true"
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            className={`absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors pointer-events-none ${
+              invalid ? "text-red-400" : "text-slate-400 group-focus-within:text-brand-600"
+            }`}
           />
         )}
         <input
@@ -69,12 +72,12 @@ export function Field({
           readOnly={value !== undefined && !onValueChange}
           aria-invalid={invalid}
           aria-describedby={invalid ? `${id}-error` : undefined}
-          className={`w-full border rounded-xl py-3 text-sm outline-none transition-all ${
-            Icon ? "pl-9" : "pl-3"
-          } ${isPassword ? "pr-10" : "pr-3"} ${
+          className={`w-full h-12 border rounded-xl text-[15px] text-slate-900 placeholder:text-slate-400 outline-none! transition-[border-color,background-color,box-shadow] duration-150 read-only:text-slate-500 ${
+            Icon ? "pl-11" : "pl-4"
+          } ${isPassword ? "pr-12" : "pr-4"} ${
             invalid
-              ? "border-red-300 focus:border-red-500 focus:ring-2 focus:ring-red-100"
-              : "border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+              ? "bg-red-50/40 border-red-300 focus:bg-white focus:border-red-500 focus:ring-4 focus:ring-red-500/10"
+              : "bg-slate-50/70 border-slate-200 hover:border-slate-300 focus:bg-white focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15"
           }`}
         />
         {isPassword && (
@@ -82,14 +85,15 @@ export function Field({
             type="button"
             onClick={() => setReveal((v) => !v)}
             aria-label={reveal ? "Hide password" : "Show password"}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
           >
-            {reveal ? <EyeOff size={16} /> : <Eye size={16} />}
+            {reveal ? <EyeOff size={17} strokeWidth={1.75} /> : <Eye size={17} strokeWidth={1.75} />}
           </button>
         )}
       </div>
       {invalid && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-red-600">
+        <p id={`${id}-error`} className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
+          <AlertCircle size={13} aria-hidden="true" className="shrink-0" />
           {errors![0]}
         </p>
       )}
@@ -102,13 +106,18 @@ export function FormMessage({ state }: { state: { ok: boolean; message?: string 
   return (
     <div
       role="status"
-      className={`rounded-xl px-4 py-3 text-sm ${
+      className={`flex items-start gap-2.5 rounded-xl px-4 py-3 text-sm leading-snug border ${
         state.ok
-          ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-          : "bg-red-50 text-red-700 border border-red-200"
+          ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+          : "bg-red-50 text-red-700 border-red-200"
       }`}
     >
-      {state.message}
+      {state.ok ? (
+        <CheckCircle2 size={17} aria-hidden="true" className="shrink-0 mt-px" />
+      ) : (
+        <AlertCircle size={17} aria-hidden="true" className="shrink-0 mt-px" />
+      )}
+      <span>{state.message}</span>
     </div>
   );
 }

@@ -23,18 +23,23 @@ const tabs: { id: Tab; label: string; icon: typeof Plane }[] = [
 export default function HeroSection({ cities = [] }: { cities?: string[] }) {
   // Hotels are the live, bookable product — open on them.
   const [activeTab, setActiveTab] = useState<Tab>("hotel");
-  const activeMeta = tabs.find((t) => t.id === activeTab)!;
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
-      {/* Background video */}
+    // About three-quarters of the screen, so the proof strip underneath shows
+    // above the fold. `min-h` rather than `h` so a tall search form on a short
+    // phone grows the hero instead of clipping it.
+    <section className="relative min-h-[72svh] flex flex-col items-center justify-center overflow-hidden bg-brand-900">
+      {/* Background video. The still photo paints first and stays up until
+          the video can play, so the hero is never a blank block. */}
       <video
         autoPlay
         muted
         loop
         playsInline
+        poster="/asset/404.jpg"
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover"
+        className="absolute inset-0 w-full h-full object-cover bg-cover bg-center"
+        style={{ backgroundImage: "url(/asset/404.jpg)" }}
       >
         <source src="/hero.mp4" type="video/mp4" />
       </video>
@@ -51,7 +56,7 @@ export default function HeroSection({ cities = [] }: { cities?: string[] }) {
 
       {/* Content */}
       <h1 className="sr-only">Hotels in {LAUNCH.city} — book verified beachside stays</h1>
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center pt-32 pb-16 gap-8">
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center pt-24 pb-6 gap-5">
         {/* Capsule tab selector */}
         <div className="flex items-center bg-white/15 backdrop-blur-md border border-white/25 rounded-full p-1 sm:p-1.5 gap-0.5 sm:gap-1 shadow-xl w-full sm:w-auto">
           {tabs.map(({ id, label, icon: Icon }) => (
@@ -76,31 +81,47 @@ export default function HeroSection({ cities = [] }: { cities?: string[] }) {
           ))}
         </div>
 
-        {/* Search / coming-soon card */}
-        <div className="w-full bg-white rounded-2xl shadow-2xl overflow-visible">
-          {activeTab === "hotel" && <HotelSearchForm cities={cities} defaultDestination={LAUNCH.city} />}
-          {activeTab === "flight" && (FEATURES.flights ? <FlightSearchForm /> : <FlightDesk />)}
-          {!LIVE.includes(activeTab) && activeTab !== "flight" && (
-            <div className="flex flex-col items-center justify-center text-center py-16 px-6">
-              <div className="w-14 h-14 rounded-full bg-brand-50 flex items-center justify-center mb-4">
-                <Clock size={26} className="i-tock text-brand-500" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-1.5">
-                {activeMeta.label} booking is coming soon
-              </h3>
-              <p className="text-slate-500 text-sm max-w-sm">
-                We are still building this one. In the meantime, book your stay with Tofiza — hotels
-                are live in {LAUNCH.city}.
-              </p>
-              <button
-                type="button"
-                onClick={() => setActiveTab("hotel")}
-                className="mt-5 text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors"
-              >
-                Search hotels instead
-              </button>
+        {/* Search / coming-soon card. Every panel sits in the same grid cell
+            and only the active one is visible, so the card is always as tall
+            as the tallest panel: switching tabs never resizes the hero or
+            moves the tab bar. */}
+        <div className="w-full bg-white rounded-2xl shadow-2xl overflow-visible grid">
+          {tabs.map(({ id, label }) => (
+            <div
+              key={id}
+              inert={activeTab !== id}
+              // Hidden with opacity on the panel itself, not `invisible` alone:
+              // visibility is inherited and animatable, so children with
+              // `transition-all` would linger on screen over the next tab.
+              className={`[grid-area:1/1] flex flex-col justify-center ${
+                activeTab === id ? "" : "opacity-0 invisible pointer-events-none"
+              }`}
+            >
+              {id === "hotel" && <HotelSearchForm cities={cities} defaultDestination={LAUNCH.city} />}
+              {id === "flight" && (FEATURES.flights ? <FlightSearchForm /> : <FlightDesk />)}
+              {!LIVE.includes(id) && id !== "flight" && (
+                <div className="flex flex-col items-center justify-center text-center py-16 px-6">
+                  <div className="w-14 h-14 rounded-full bg-brand-50 flex items-center justify-center mb-4">
+                    <Clock size={26} className="i-tock text-brand-500" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-1.5">
+                    {label} booking is coming soon
+                  </h3>
+                  <p className="text-slate-500 text-sm max-w-sm">
+                    We are still building this one. In the meantime, book your stay with Tofiza — hotels
+                    are live in {LAUNCH.city}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("hotel")}
+                    className="mt-5 text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors"
+                  >
+                    Search hotels instead
+                  </button>
+                </div>
+              )}
             </div>
-          )}
+          ))}
         </div>
 
         {/* Trust badges */}
@@ -113,14 +134,6 @@ export default function HeroSection({ cities = [] }: { cities?: string[] }) {
             )
           )}
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/50 animate-bounce z-10">
-        <span className="text-xs">Scroll to explore</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-          <path d="M8 10.5l-5-5h10l-5 5z" />
-        </svg>
       </div>
     </section>
   );

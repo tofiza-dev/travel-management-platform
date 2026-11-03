@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero";
+import TutorialVideos from "@/components/home/TutorialVideos";
 import ProofStrip from "@/components/home/ProofStrip";
 import CoastIntro from "@/components/home/CoastIntro";
 import CoastSection from "@/components/home/CoastSection";
@@ -20,10 +21,11 @@ export default function HomePage() {
   return (
     <main>
       <Hero />
-      <ProofStrip />
+      <TutorialVideos />
       <CoastIntro />
       <CoastSection />
       <FeaturedStays />
+      <ProofStrip />
       <Offers />
       <HowItWorks />
       <PlanTrip />

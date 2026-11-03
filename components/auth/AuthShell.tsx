@@ -31,11 +31,22 @@ export default function AuthShell({
           <p className="text-brand-200 text-sm mt-2">{tagline}</p>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-2xl p-8">
-          <h1 className="text-2xl font-bold text-slate-900 mb-1">{title}</h1>
-          {subtitle && <p className="text-slate-500 text-sm mb-6">{subtitle}</p>}
-          <div className={subtitle ? "" : "mt-6"}>{children}</div>
-          {footer && <div className="mt-6 text-center text-sm text-slate-500">{footer}</div>}
+        <div className="relative overflow-hidden bg-white rounded-3xl shadow-[0_30px_80px_-20px_rgba(3,7,38,0.6)] ring-1 ring-white/10 px-6 py-8 sm:px-9 sm:py-10">
+          {/* Brand-to-accent hairline across the top edge. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 via-brand-400 to-secondary-500"
+          />
+          <h1 className="font-display text-[28px] sm:text-[32px] leading-tight font-semibold text-brand-900 tracking-tight">
+            {title}
+          </h1>
+          {subtitle && <p className="mt-1.5 text-slate-500 text-sm leading-relaxed">{subtitle}</p>}
+          <div className="mt-7">{children}</div>
+          {footer && (
+            <div className="mt-8 pt-6 border-t border-slate-100 text-center text-sm text-slate-500">
+              {footer}
+            </div>
+          )}
         </div>
       </div>
     </div>

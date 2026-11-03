@@ -7,7 +7,7 @@ import CountUp from "@/components/motion/CountUp";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 /**
- * The first thing under the hero: four facts, two of them read live from the
+ * Four facts under the featured stays, two of them read live from the
  * database. If nothing is on sale the strip disappears rather than claim
  * something it cannot back up.
  */

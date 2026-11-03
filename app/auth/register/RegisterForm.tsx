@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import Link from "next/link";
 import { User, Mail, Lock, Phone } from "lucide-react";
 import { registerAction } from "@/lib/actions/auth";
 import { idleState } from "@/lib/actions/_result";
@@ -114,19 +115,27 @@ export default function RegisterForm() {
         field, which the same reset restores from its value attribute.
       */}
       <input type="hidden" name="acceptTerms" value={acceptTerms ? "true" : ""} readOnly />
-      <label className="flex items-start gap-2 cursor-pointer">
+      <label className="flex items-start gap-2.5 cursor-pointer rounded-xl bg-slate-50/70 border border-slate-200 px-3.5 py-3">
         <input
           key={attempt}
           type="checkbox"
           checked={acceptTerms}
           onChange={(e) => setAcceptTerms(e.target.checked)}
-          className="w-4 h-4 mt-0.5 rounded border-slate-300 text-brand-600 shrink-0"
+          className="w-4 h-4 mt-0.5 rounded border-slate-300 accent-brand-600 shrink-0 cursor-pointer"
         />
-        <span className="text-xs text-slate-600 leading-relaxed">
-          I agree to Tofiza&apos;s Terms of Service and Privacy Policy.
+        <span className="text-[13px] text-slate-600 leading-relaxed">
+          I agree to Tofiza&apos;s{" "}
+          <Link href="/terms" target="_blank" className="font-medium text-brand-600 hover:text-brand-700 underline-offset-2 hover:underline">
+            Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" target="_blank" className="font-medium text-brand-600 hover:text-brand-700 underline-offset-2 hover:underline">
+            Privacy Policy
+          </Link>
+          .
         </span>
       </label>
-      {errors?.acceptTerms && <p className="text-xs text-red-600">{errors.acceptTerms[0]}</p>}
+      {errors?.acceptTerms && <p className="text-xs font-medium text-red-600">{errors.acceptTerms[0]}</p>}
 
       <SubmitButton pendingLabel="Creating account...">Create Account</SubmitButton>
     </form>
