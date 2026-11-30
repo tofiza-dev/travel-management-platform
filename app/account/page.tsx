@@ -9,7 +9,9 @@ import { listCustomerBookings, getCustomerStats } from "@/lib/services/customer-
 import { cdn } from "@/lib/services/cloudinary";
 import { formatCurrency, formatDate } from "@/lib/utils/formatters";
 import { StatCard, StatusPill } from "@/components/admin/Shell";
-import { FEATURES } from "@/lib/config/features";
+import { canUseFlights } from "@/lib/flights/access";
+import { listCustomerFlightBookings } from "@/lib/flights/booking-flow";
+import FlightBookingList from "./FlightBookingList";
 
 export default function AccountPage() {
   return (
@@ -23,10 +25,13 @@ export default function AccountPage() {
 
 async function Body() {
   const user = await requireUser();
-  const [upcoming, stats] = await Promise.all([
+  const [upcoming, stats, flightsAllowed, allFlights] = await Promise.all([
     listCustomerBookings(user.id, "upcoming"),
     getCustomerStats(user.id),
+    canUseFlights(),
+    listCustomerFlightBookings(user.id),
   ]);
+  const flights = allFlights.filter((f) => !["cancelled", "expired", "refunded"].includes(f.status));
 
   const firstName = (user.name ?? "there").split(" ")[0];
 
@@ -46,7 +51,7 @@ async function Body() {
           >
             <Building2 size={15} /> Book a hotel
           </Link>
-          {FEATURES.flights && (
+          {flightsAllowed && (
             <Link
               href="/flights/search"
               className="flex items-center gap-2 px-4 py-2 bg-secondary-700/60 text-white rounded-xl text-sm font-semibold hover:bg-secondary-700 transition-colors"
@@ -129,6 +134,18 @@ async function Body() {
           </ul>
         )}
       </section>
+
+      {flights.length > 0 && (
+        <section className="space-y-3">
+          <header className="flex items-center justify-between">
+            <h2 className="font-bold text-slate-900 text-sm">Your flights</h2>
+            <Link href="/account/bookings?filter=all" className="text-xs font-semibold text-brand-600 hover:text-brand-700">
+              View all
+            </Link>
+          </header>
+          <FlightBookingList bookings={flights} limit={3} />
+        </section>
+      )}
     </>
   );
 }

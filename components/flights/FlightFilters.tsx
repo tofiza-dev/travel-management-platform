@@ -2,209 +2,204 @@
 
 import { useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
+import type { SearchFilters } from "@/lib/flights/types";
+import { formatCurrency } from "@/lib/utils/formatters";
 
-interface FilterState {
-  stops: number[];
-  refundable: boolean | null;
-  priceMin: number;
-  priceMax: number;
-  airlines: string[];
+export type TimeWindow = "early" | "morning" | "afternoon" | "evening";
+
+export interface FilterState {
+  airlines: string[];   // carrier codes; empty = any
+  stops: number[];      // 0, 1, 2 (= 2 or more); empty = any
+  maxPrice: number;
+  windows: TimeWindow[]; // first departure; empty = any
+  refundableOnly: boolean;
 }
 
-const airlineOptions = [
-  "Biman Bangladesh Airlines",
-  "US-Bangla Airlines",
-  "Novoair",
-  "Emirates",
-  "Air Arabia",
+export const TIME_WINDOWS: { value: TimeWindow; label: string; range: string; from: number; to: number }[] = [
+  { value: "early", label: "Early", range: "00:00 – 06:00", from: 0, to: 6 },
+  { value: "morning", label: "Morning", range: "06:00 – 12:00", from: 6, to: 12 },
+  { value: "afternoon", label: "Afternoon", range: "12:00 – 18:00", from: 12, to: 18 },
+  { value: "evening", label: "Evening", range: "18:00 – 24:00", from: 18, to: 24 },
 ];
 
-const stopOptions = [
-  { value: 0, label: "Direct" },
-  { value: 1, label: "1 Stop" },
-  { value: 2, label: "2+ Stops" },
-];
-
-interface FlightFiltersProps {
-  onFilterChange?: (filters: FilterState) => void;
+export function initialFilters(f: SearchFilters): FilterState {
+  return { airlines: [], stops: [], maxPrice: f.maxPrice, windows: [], refundableOnly: false };
 }
 
-export default function FlightFilters({ onFilterChange }: FlightFiltersProps) {
-  const [filters, setFilters] = useState<FilterState>({
-    stops: [],
-    refundable: null,
-    priceMin: 0,
-    priceMax: 100000,
-    airlines: [],
-  });
+export function activeFilterCount(v: FilterState, f: SearchFilters): number {
+  return (
+    (v.airlines.length ? 1 : 0) + (v.stops.length ? 1 : 0) + (v.windows.length ? 1 : 0) +
+    (v.refundableOnly ? 1 : 0) + (v.maxPrice < f.maxPrice ? 1 : 0)
+  );
+}
+
+const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+
+export default function FlightFilters({
+  filters, value, onChange, shown,
+}: {
+  filters: SearchFilters;
+  value: FilterState;
+  onChange: (next: FilterState) => void;
+  shown: number;
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const active = activeFilterCount(value, filters);
+  const stopOptions = [...new Set(filters.stops.map((s) => Math.min(s, 2)))].sort();
+  const slider = filters.maxPrice > filters.minPrice;
 
-  const update = (patch: Partial<FilterState>) => {
-    const next = { ...filters, ...patch };
-    setFilters(next);
-    onFilterChange?.(next);
-  };
-
-  const toggleStop = (v: number) => {
-    const stops = filters.stops.includes(v)
-      ? filters.stops.filter((s) => s !== v)
-      : [...filters.stops, v];
-    update({ stops });
-  };
-
-  const toggleAirline = (name: string) => {
-    const airlines = filters.airlines.includes(name)
-      ? filters.airlines.filter((a) => a !== name)
-      : [...filters.airlines, name];
-    update({ airlines });
-  };
-
-  const activeCount = filters.stops.length + filters.airlines.length + (filters.refundable !== null ? 1 : 0);
-
-  const FilterContent = () => (
+  const panel = (
     <div className="space-y-6">
-      {/* Reset */}
-      {activeCount > 0 && (
-        <button
-          onClick={() => update({ stops: [], refundable: null, airlines: [], priceMin: 0, priceMax: 100000 })}
-          className="text-xs text-red-500 hover:text-red-600 flex items-center gap-1 font-medium"
-        >
-          <X size={12} /> Reset all filters
-        </button>
-      )}
-
-      {/* Stops */}
-      <div>
-        <h3 className="font-semibold text-slate-800 text-sm mb-3">Stops</h3>
-        <div className="space-y-2">
-          {stopOptions.map((opt) => (
-            <label key={opt.value} className="flex items-center gap-2.5 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={filters.stops.includes(opt.value)}
-                onChange={() => toggleStop(opt.value)}
-                className="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
-              />
-              <span className="text-sm text-slate-700">{opt.label}</span>
-            </label>
-          ))}
-        </div>
+      <div className="flex items-center justify-between">
+        <h2 className="font-bold text-slate-900 flex items-center gap-2">
+          <SlidersHorizontal size={16} className="text-brand-500" aria-hidden="true" /> Filters
+        </h2>
+        {active > 0 && (
+          <button
+            type="button"
+            onClick={() => onChange(initialFilters(filters))}
+            className="text-xs font-semibold text-brand-600 hover:text-brand-700"
+          >
+            Clear all
+          </button>
+        )}
       </div>
 
-      {/* Price range */}
-      <div>
-        <h3 className="font-semibold text-slate-800 text-sm mb-3">
-          Price Range
-        </h3>
-        <div className="space-y-3">
-          <div className="flex justify-between text-xs text-slate-500">
-            <span>৳{filters.priceMin.toLocaleString()}</span>
-            <span>৳{filters.priceMax.toLocaleString()}</span>
-          </div>
+      <fieldset>
+        <legend className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Stops</legend>
+        <div className="space-y-2">
+          {stopOptions.map((s) => (
+            <Check
+              key={s}
+              label={s === 0 ? "Direct" : s === 1 ? "1 stop" : "2+ stops"}
+              checked={value.stops.includes(s)}
+              onChange={() => onChange({ ...value, stops: toggle(value.stops, s) })}
+            />
+          ))}
+        </div>
+      </fieldset>
+
+      {slider && (
+        <div>
+          <label htmlFor="flt-price" className="flex justify-between text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+            <span>Price up to</span>
+            <span className="text-slate-700 normal-case tracking-normal tabular-nums">{formatCurrency(value.maxPrice)}</span>
+          </label>
           <input
+            id="flt-price"
             type="range"
-            min={0}
-            max={100000}
-            step={500}
-            value={filters.priceMax}
-            onChange={(e) => update({ priceMax: Number(e.target.value) })}
+            min={filters.minPrice}
+            max={filters.maxPrice}
+            step={Math.max(1, Math.round((filters.maxPrice - filters.minPrice) / 100))}
+            value={value.maxPrice}
+            onChange={(e) => onChange({ ...value, maxPrice: Number(e.target.value) })}
             className="w-full accent-brand-600"
           />
+          <div className="flex justify-between text-[11px] text-slate-400 tabular-nums">
+            <span>{formatCurrency(filters.minPrice)}</span>
+            <span>{formatCurrency(filters.maxPrice)}</span>
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* Refundable */}
-      <div>
-        <h3 className="font-semibold text-slate-800 text-sm mb-3">Ticket Type</h3>
-        <div className="space-y-2">
-          {[
-            { val: true, label: "Refundable" },
-            { val: false, label: "Non-Refundable" },
-          ].map(({ val, label }) => (
-            <label key={label} className="flex items-center gap-2.5 cursor-pointer">
-              <input
-                type="radio"
-                name="refundable"
-                checked={filters.refundable === val}
-                onChange={() => update({ refundable: filters.refundable === val ? null : val })}
-                className="w-4 h-4 border-slate-300 text-brand-600 focus:ring-brand-500"
-              />
-              <span className="text-sm text-slate-700">{label}</span>
-            </label>
-          ))}
+      <fieldset>
+        <legend className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Departure time</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {TIME_WINDOWS.map((w) => {
+            const on = value.windows.includes(w.value);
+            return (
+              <button
+                key={w.value}
+                type="button"
+                aria-pressed={on}
+                onClick={() => onChange({ ...value, windows: toggle(value.windows, w.value) })}
+                className={`rounded-lg border px-2 py-1.5 text-left transition-colors ${
+                  on ? "border-brand-500 bg-brand-50 text-brand-700" : "border-slate-200 hover:border-brand-300 text-slate-700"
+                }`}
+              >
+                <span className="block text-xs font-semibold">{w.label}</span>
+                <span className="block text-[10px] text-slate-400">{w.range}</span>
+              </button>
+            );
+          })}
         </div>
-      </div>
+      </fieldset>
 
-      {/* Airlines */}
-      <div>
-        <h3 className="font-semibold text-slate-800 text-sm mb-3">Airlines</h3>
-        <div className="space-y-2">
-          {airlineOptions.map((airline) => (
-            <label key={airline} className="flex items-center gap-2.5 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={filters.airlines.includes(airline)}
-                onChange={() => toggleAirline(airline)}
-                className="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+      <fieldset>
+        <legend className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Fare type</legend>
+        <Check
+          label="Refundable only"
+          checked={value.refundableOnly}
+          onChange={() => onChange({ ...value, refundableOnly: !value.refundableOnly })}
+        />
+      </fieldset>
+
+      {filters.airlines.length > 0 && (
+        <fieldset>
+          <legend className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Airlines</legend>
+          <div className="space-y-2">
+            {filters.airlines.map((a) => (
+              <Check
+                key={a.code}
+                label={a.name}
+                note={`from ${formatCurrency(a.minPrice)}`}
+                checked={value.airlines.includes(a.code)}
+                onChange={() => onChange({ ...value, airlines: toggle(value.airlines, a.code) })}
               />
-              <span className="text-sm text-slate-700 leading-tight">{airline}</span>
-            </label>
-          ))}
-        </div>
-      </div>
+            ))}
+          </div>
+        </fieldset>
+      )}
     </div>
   );
 
   return (
     <>
-      {/* Mobile trigger */}
-      <button
-        onClick={() => setMobileOpen(true)}
-        className="lg:hidden fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 bg-secondary-500 text-white rounded-full shadow-xl font-semibold text-sm"
-      >
-        <SlidersHorizontal size={16} />
-        Filters{activeCount > 0 && ` (${activeCount})`}
-      </button>
+      {/* Desktop sidebar */}
+      <aside className="hidden lg:block w-64 shrink-0">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 sticky top-24">{panel}</div>
+      </aside>
 
-      {/* Mobile sheet */}
-      {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 flex">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
-          <div className="relative ml-auto w-80 bg-white h-full overflow-y-auto p-5">
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="font-bold text-slate-900">Filters</h2>
-              <button onClick={() => setMobileOpen(false)} className="p-1.5 hover:bg-slate-100 rounded-lg">
-                <X size={18} />
+      {/* Mobile: button + sheet */}
+      <div className="lg:hidden mb-4">
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-medium text-slate-700"
+        >
+          <SlidersHorizontal size={15} className="text-brand-500" aria-hidden="true" />
+          Filters{active > 0 && <span className="bg-brand-600 text-white text-[11px] font-bold rounded-full px-1.5">{active}</span>}
+        </button>
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 flex flex-col justify-end bg-slate-900/50" role="dialog" aria-modal="true" aria-label="Filters">
+            <div className="bg-white rounded-t-2xl max-h-[85vh] overflow-y-auto p-5">
+              <div className="flex justify-end -mb-6 relative z-10">
+                <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close filters" className="p-1 text-slate-500">
+                  <X size={20} />
+                </button>
+              </div>
+              {panel}
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="mt-6 w-full py-3 bg-brand-600 text-white rounded-xl text-sm font-bold"
+              >
+                Show {shown} flight{shown === 1 ? "" : "s"}
               </button>
             </div>
-            <FilterContent />
-            <button
-              onClick={() => setMobileOpen(false)}
-              className="mt-6 w-full py-3 bg-secondary-500 text-white rounded-xl font-semibold"
-            >
-              Apply Filters
-            </button>
           </div>
-        </div>
-      )}
-
-      {/* Desktop sidebar */}
-      <div className="hidden lg:block w-64 shrink-0">
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 sticky top-24">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-bold text-slate-900 flex items-center gap-2">
-              <SlidersHorizontal size={16} className="text-brand-500" />
-              Filters
-            </h2>
-            {activeCount > 0 && (
-              <span className="bg-brand-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
-                {activeCount}
-              </span>
-            )}
-          </div>
-          <FilterContent />
-        </div>
+        )}
       </div>
     </>
+  );
+}
+
+function Check({ label, note, checked, onChange }: { label: string; note?: string; checked: boolean; onChange: () => void }) {
+  return (
+    <label className="flex items-center gap-2.5 cursor-pointer text-sm text-slate-700">
+      <input type="checkbox" checked={checked} onChange={onChange} className="w-4 h-4 rounded border-slate-300 accent-brand-600" />
+      <span className="flex-1 min-w-0 truncate">{label}</span>
+      {note && <span className="text-[11px] text-slate-400 tabular-nums shrink-0">{note}</span>}
+    </label>
   );
 }

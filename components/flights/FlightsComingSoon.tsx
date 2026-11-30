@@ -1,12 +1,11 @@
 import FlightDesk from "./FlightDesk";
 
 /**
- * Stands in for every /flights route while `FEATURES.flights` is off.
+ * Stands in for every /flights and /book/flight route while flights are off for
+ * the visitor (`canUseFlights()` is false).
  *
  * Flights are sold today, just not online: the page hands the customer to the
- * ticketing desk. It deliberately gives no way further into the flight
- * screens — those still take a customer through a checkout that takes no
- * payment and then tells them a flight is booked.
+ * ticketing desk, with no way further into the booking screens.
  */
 export default function FlightsComingSoon() {
   return (

@@ -10,6 +10,8 @@ import { StatusPill, EmptyState } from "@/components/admin/Shell";
 import FilterTabs from "@/components/admin/FilterTabs";
 import CancelBooking from "@/components/booking/CancelBooking";
 import ReviewForm from "@/components/booking/ReviewForm";
+import { listCustomerFlightBookings } from "@/lib/flights/booking-flow";
+import FlightBookingList from "../FlightBookingList";
 
 const TABS = [
   { value: "upcoming", label: "Upcoming" },
@@ -43,9 +45,18 @@ async function Body({
 }) {
   const user = await requireUser();
   const { filter = "upcoming", review } = await searchParams;
-  const bookings = await listCustomerBookings(
-    user.id,
-    filter as "upcoming" | "past" | "cancelled" | "all",
+  const [bookings, allFlights] = await Promise.all([
+    listCustomerBookings(user.id, filter as "upcoming" | "past" | "cancelled" | "all"),
+    // Cheap indexed read. Customers who already booked keep seeing their flights
+    // even if the module is later switched off, so this is not gated on canUseFlights().
+    listCustomerFlightBookings(user.id),
+  ]);
+  const closed = ["cancelled", "expired", "refunded"];
+  const flights = allFlights.filter((f) =>
+    filter === "all" ? true
+    : filter === "cancelled" ? closed.includes(f.status)
+    : filter === "past" ? false
+    : !closed.includes(f.status),
   );
 
   return (
@@ -152,6 +163,13 @@ async function Body({
             </li>
           ))}
         </ul>
+      )}
+
+      {flights.length > 0 && (
+        <section aria-labelledby="flights-heading" className="space-y-3 pt-2">
+          <h2 id="flights-heading" className="text-sm font-bold text-slate-900">Flights</h2>
+          <FlightBookingList bookings={flights} />
+        </section>
       )}
     </>
   );

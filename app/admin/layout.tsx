@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import AdminSidebar, { type NavGroup } from "@/components/admin/AdminSidebar";
 import { requirePlatform } from "@/lib/auth/guards";
 import { getAdminSummary } from "@/lib/services/admin-data";
+import { connectDB } from "@/lib/db/connect";
+import { FlightBooking } from "@/lib/models/FlightBooking";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -23,6 +25,11 @@ async function AdminNav() {
   const s = await getAdminSummary();
   const isSuper = admin.platformRole === "super_admin";
   const isFinance = isSuper || admin.platformRole === "finance";
+  await connectDB();
+  // Flights that need a human: flagged by the sweeper / ticketing, or money owed back.
+  const flightsOpen = await FlightBooking.countDocuments({
+    $or: [{ needsAttention: { $ne: null } }, { status: "refund_due" }],
+  });
   const isOps = isSuper || admin.platformRole === "ops";
 
   const groups: NavGroup[] = [
@@ -42,11 +49,13 @@ async function AdminNav() {
       title: "Operations",
       items: [
         { href: "/admin/bookings", label: "Bookings", icon: "bookings" },
+        { href: "/admin/flights", label: "Flights", icon: "plane", badge: flightsOpen },
         { href: "/admin/payments", label: "Payments", icon: "payments", badge: s.paymentsFailed7d },
         ...(isFinance
           ? ([
               { href: "/admin/payouts", label: "Disbursements", icon: "payouts", badge: s.payoutsPending },
               { href: "/admin/finance", label: "Finance", icon: "wallet" },
+              { href: "/admin/flights/markup", label: "Flight markup", icon: "ticket" },
             ] as NavGroup["items"])
           : []),
       ],

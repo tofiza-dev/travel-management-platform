@@ -1,161 +1,76 @@
-"use client";
-
-import { useState } from "react";
-import { useSearchParams } from "next/navigation";
-import {
-  ArrowLeft, ArrowLeftRight, Calendar, Users,
-  Plane, SortAsc, ChevronDown,
-} from "lucide-react";
 import Link from "next/link";
-import FlightCard from "./FlightCard";
-import FlightFilters from "./FlightFilters";
-import { mockFlights } from "@/lib/mock-data";
+import { AlertTriangle, Plane } from "lucide-react";
+import { runSearch } from "@/lib/flights/search";
+import { SupplierError, type FlightSearchRequest } from "@/lib/flights/types";
+import FlightResultsList from "./FlightResultsList";
+import { toPublicOffer } from "./format";
 
-const sortOptions = [
-  { value: "price-asc", label: "Price: Low to High" },
-  { value: "price-desc", label: "Price: High to Low" },
-  { value: "duration", label: "Shortest Duration" },
-  { value: "departure", label: "Earliest Departure" },
-];
-
-export default function FlightSearchResults() {
-  const params = useSearchParams();
-  const from = params.get("from") || "DAC";
-  const to = params.get("to") || "CXB";
-  const departure = params.get("departure") || "2026-07-04";
-  const passengers = params.get("passengers") || "1";
-  const cabinClass = params.get("cabinClass") || "Economy";
-  const tripType = params.get("tripType") || "one-way";
-
-  const [sort, setSort] = useState("price-asc");
-  const [showSort, setShowSort] = useState(false);
-
-  const flights = [...mockFlights].sort((a, b) => {
-    if (sort === "price-asc") return a.price - b.price;
-    if (sort === "price-desc") return b.price - a.price;
-    return 0;
-  });
+/**
+ * Runs the search (one supplier call at most; cached for a few minutes) and
+ * hands the offers to the client list for sorting / filtering. Streams behind a
+ * Suspense boundary in the page. Offers are stripped of supplier figures here —
+ * the browser only ever sees our own totals.
+ */
+export default async function FlightSearchResults({
+  request, searchHref,
+}: {
+  request: FlightSearchRequest;
+  searchHref: string;
+}) {
+  let result;
+  try {
+    result = await runSearch(request);
+  } catch (error) {
+    return <SearchUnavailable error={error} href={searchHref} />;
+  }
 
   return (
-    <div>
-      {/* Search summary bar */}
-      <div className="bg-brand-700 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <Link
-              href="/"
-              className="flex items-center gap-1.5 text-brand-200 hover:text-white text-sm transition-colors"
-            >
-              <ArrowLeft size={15} />
-              Back
-            </Link>
-            <div className="flex flex-wrap items-center gap-3 text-sm font-medium">
-              <div className="flex items-center gap-2 bg-brand-800 rounded-xl px-4 py-2">
-                <span className="font-bold">{from}</span>
-                <ArrowLeftRight size={14} className="text-brand-300" />
-                <span className="font-bold">{to}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-brand-200">
-                <Calendar size={14} />
-                <span>{departure}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-brand-200">
-                <Users size={14} />
-                <span>{passengers} Passenger{parseInt(passengers) > 1 ? "s" : ""}</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-brand-200">
-                <Plane size={14} />
-                <span>{cabinClass}</span>
-              </div>
-              <Link
-                href="/"
-                className="ml-auto text-xs text-brand-300 hover:text-white underline"
-              >
-                Modify search
-              </Link>
-            </div>
-          </div>
-        </div>
+    <FlightResultsList
+      offers={result.offers.map(toPublicOffer)}
+      filters={result.filters}
+      request={result.request}
+      searchHref={searchHref}
+    />
+  );
+}
+
+function describe(error: unknown): { title: string; body: string; retry: boolean } {
+  if (error instanceof SupplierError) {
+    switch (error.code) {
+      case "not_configured":
+        return { title: "Flight search is not available right now", body: "Online flight search is being set up. Please try again later or call our ticketing desk.", retry: false };
+      case "rate_limited":
+        return { title: "Lots of people are searching", body: "The airline system asked us to slow down. Wait a few seconds and try again.", retry: true };
+      case "timeout":
+        return { title: "The airline system took too long to answer", body: "Nothing has been booked. Please try the search again.", retry: true };
+      case "upstream":
+        return { title: "The airline system is not responding", body: "This is on the supplier's side and usually clears up within a few minutes.", retry: true };
+      case "invalid_request":
+        return { title: "We could not search that route", body: "Check the airports and dates, then try again.", retry: false };
+    }
+  }
+  console.error("[flights] search failed:", error instanceof Error ? error.message : error);
+  return { title: "Something went wrong with the search", body: "Please try again in a moment.", retry: true };
+}
+
+function SearchUnavailable({ error, href }: { error: unknown; href: string }) {
+  const d = describe(error);
+  return (
+    <div role="alert" className="max-w-xl mx-auto text-center py-16 px-4">
+      <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-4">
+        <AlertTriangle size={26} className="text-amber-600" aria-hidden="true" />
       </div>
-
-      {/* Results area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex gap-6">
-          {/* Filters sidebar */}
-          <FlightFilters />
-
-          {/* Results */}
-          <div className="flex-1 min-w-0">
-            {/* Results header */}
-            <div className="flex items-center justify-between mb-5">
-              <div>
-                <h1 className="font-bold text-slate-900 text-lg">
-                  {flights.length} flights found
-                </h1>
-                <p className="text-slate-500 text-sm">
-                  {from} → {to} · {departure}
-                </p>
-              </div>
-
-              {/* Sort */}
-              <div className="relative">
-                <button
-                  onClick={() => setShowSort(!showSort)}
-                  className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:border-brand-400 rounded-xl text-sm font-medium text-slate-700 transition-colors"
-                >
-                  <SortAsc size={15} className="text-brand-500" />
-                  {sortOptions.find((s) => s.value === sort)?.label || "Sort"}
-                  <ChevronDown size={14} className="text-slate-400" />
-                </button>
-                {showSort && (
-                  <div className="absolute right-0 top-full mt-1 bg-white rounded-xl border border-slate-200 shadow-lg py-1 z-20 min-w-52">
-                    {sortOptions.map((opt) => (
-                      <button
-                        key={opt.value}
-                        onClick={() => { setSort(opt.value); setShowSort(false); }}
-                        className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
-                          sort === opt.value
-                            ? "bg-brand-50 text-brand-700 font-semibold"
-                            : "text-slate-700 hover:bg-slate-50"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Quick filter chips */}
-            <div className="flex flex-wrap gap-2 mb-5">
-              {["Direct", "Refundable", "Under ৳5,000", "Under ৳10,000"].map((chip) => (
-                <button
-                  key={chip}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-slate-200 hover:border-brand-400 hover:bg-brand-50 hover:text-brand-700 text-slate-700 transition-all"
-                >
-                  {chip}
-                </button>
-              ))}
-            </div>
-
-            {/* Flight cards */}
-            <div className="space-y-4">
-              {flights.map((flight) => (
-                <FlightCard key={flight.id} flight={flight} />
-              ))}
-            </div>
-
-            {/* Empty state */}
-            {flights.length === 0 && (
-              <div className="text-center py-20 bg-white rounded-2xl border border-slate-200">
-                <Plane size={40} className="text-slate-300 mx-auto mb-3" />
-                <h3 className="font-bold text-slate-700 text-lg mb-1">No flights found</h3>
-                <p className="text-slate-500 text-sm">Try adjusting your filters or search for different dates</p>
-              </div>
-            )}
-          </div>
-        </div>
+      <h1 className="font-bold text-slate-900 text-xl">{d.title}</h1>
+      <p className="text-slate-500 text-sm mt-2">{d.body}</p>
+      <div className="mt-6 flex items-center justify-center gap-3">
+        {d.retry && (
+          <a href={href} className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl">
+            <Plane size={15} aria-hidden="true" /> Try again
+          </a>
+        )}
+        <Link href="/" className="px-5 py-2.5 border border-slate-200 hover:border-slate-300 text-slate-700 text-sm font-semibold rounded-xl">
+          Back to home
+        </Link>
       </div>
     </div>
   );

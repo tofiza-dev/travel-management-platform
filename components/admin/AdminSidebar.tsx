@@ -7,7 +7,7 @@ import {
   LayoutDashboard, Building2, CalendarRange, BookMarked, Star, Wallet,
   Users, Settings, Ticket, ShieldCheck, Store, MessageSquareWarning,
   CreditCard, Banknote, FileClock, LayoutTemplate, UserCog, ScrollText,
-  LogOut, type LucideIcon,
+  LogOut, Plane, type LucideIcon,
 } from "lucide-react";
 import { logoutAction } from "@/lib/actions/auth";
 
@@ -21,6 +21,7 @@ const ICONS = {
   settings: Settings, ticket: Ticket, shield: ShieldCheck, store: Store,
   reviews: MessageSquareWarning, payments: CreditCard, payouts: Banknote,
   audit: FileClock, content: LayoutTemplate, staff: UserCog, reports: ScrollText,
+  plane: Plane,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

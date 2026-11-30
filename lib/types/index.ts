@@ -1,49 +1,3 @@
-// ─── Flight Types ────────────────────────────────────────────────────────────
-
-export interface Airport {
-  city: string;
-  code: string;
-  airport: string;
-  country: string;
-}
-
-export interface Flight {
-  id: string;
-  airline: string;
-  airlineCode: string;
-  airlineLogo: string;
-  flightNumber: string;
-  from: Airport;
-  to: Airport;
-  departure: string; // ISO datetime
-  arrival: string;   // ISO datetime
-  duration: string;  // "2h 30m"
-  stops: number;
-  stopInfo?: string;
-  layoverAirport?: string;
-  layoverDuration?: string;
-  price: number;
-  originalPrice?: number;
-  currency: string;
-  cabinClass: "economy" | "business" | "first";
-  baggage: string;
-  carryOn: string;
-  refundable: boolean;
-  fareType: string;
-  seatsLeft?: number;
-  aircraft?: string;
-}
-
-export interface FlightSearchParams {
-  from: string;
-  to: string;
-  departureDate: string;
-  returnDate?: string;
-  passengers: number;
-  cabinClass: string;
-  tripType: "one-way" | "round-trip";
-}
-
 // ─── Hotel Types ─────────────────────────────────────────────────────────────
 
 export interface HotelAmenity {
@@ -162,21 +116,6 @@ export interface Passenger {
   phone?: string;
 }
 
-export interface FlightBooking {
-  id: string;
-  bookingRef: string;
-  type: "flight";
-  status: BookingStatus;
-  flight: Flight;
-  returnFlight?: Flight;
-  passengers: Passenger[];
-  totalPrice: number;
-  currency: string;
-  bookingDate: string;
-  paymentMethod: string;
-  pnr?: string;
-}
-
 export interface HotelBooking {
   id: string;
   bookingRef: string;
@@ -194,19 +133,9 @@ export interface HotelBooking {
   paymentMethod: string;
 }
 
-export type Booking = FlightBooking | HotelBooking;
+export type Booking = HotelBooking;
 
 // ─── Filter Types ─────────────────────────────────────────────────────────────
-
-export interface FlightFilters {
-  airlines: string[];
-  stops: number[];
-  priceRange: [number, number];
-  refundable: boolean | null;
-  departureTime: string[];
-  arrivalTime: string[];
-  baggage: string[];
-}
 
 export interface HotelFilters {
   priceRange: [number, number];

@@ -2,7 +2,8 @@
  * NOTE FOR MAINTAINERS: describes hotel rate mechanics as implemented in
  * lib/services/pricing.ts and room-pricing.ts — one base rate, additive extras,
  * rates frozen at hold. The flight section deliberately says "not yet on sale";
- * when FEATURES.flights is switched on, replace it with real airline fare rules.
+ * once online flight booking is on for everyone (NEXT_PUBLIC_FLIGHTS_MODE=on),
+ * update it: airline fare rules are shown per fare during booking.
  * Not reviewed by a lawyer.
  */
 import type { Metadata } from "next";

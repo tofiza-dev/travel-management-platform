@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 /**
- * /flights itself. While `FEATURES.flights` is off the layout renders the
+ * /flights itself. While flights are off for the visitor the layout renders the
  * ticketing desk in place of this page; once flights are live, the flight
  * search is where this link belongs.
  */
