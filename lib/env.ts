@@ -38,6 +38,17 @@ const serverSchema = z.object({
   SSLCOMMERZ_STORE_PASSWORD: z.string().default(""),
   SSLCOMMERZ_IS_LIVE: z.stringbool().default(false),
 
+  // Flight supplier (B2B air API). Optional: flights stay off without them.
+  FLIGHT_API_SEARCH_URL: z.url().optional(),
+  FLIGHT_API_BASE_URL: z.url().optional(),
+  FLIGHT_API_EMAIL: z.string().default(""),
+  /** Base64 value exactly as issued by the supplier — never decode it. */
+  FLIGHT_API_PASSWORD: z.string().default(""),
+  /** `fixtures` serves recorded UAT payloads — offline dev and tests only. */
+  FLIGHT_SUPPLIER: z.enum(["live", "fixtures"]).default("live"),
+  /** Direct-ticket fares (bookable:false) — hidden until exercised on UAT. */
+  FLIGHTS_DIRECT_TICKET: z.stringbool().default(false),
+
   // Seeding
   SEED_PLATFORM_ADMIN_EMAIL: z.email().optional(),
   SEED_PLATFORM_ADMIN_PASSWORD: z.string().optional(),
@@ -79,6 +90,14 @@ export const publicEnv = {
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   cloudinaryCloudName: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "",
 } as const;
+
+/** True when the flight supplier can be called (or fixtures are in use). */
+export function isFlightSupplierConfigured(): boolean {
+  if (env.FLIGHT_SUPPLIER === "fixtures") return true;
+  return Boolean(
+    env.FLIGHT_API_SEARCH_URL && env.FLIGHT_API_BASE_URL && env.FLIGHT_API_EMAIL && env.FLIGHT_API_PASSWORD,
+  );
+}
 
 /** True once SSLCommerz credentials are present. */
 export function isPaymentConfigured(): boolean {

@@ -9,8 +9,13 @@ export interface IRefund {
   at: Date;
 }
 
+/** Which collection `bookingId` points at. Existing rows are hotel bookings. */
+export const PAYMENT_BOOKING_MODELS = ["Booking", "FlightBooking"] as const;
+export type PaymentBookingModel = (typeof PAYMENT_BOOKING_MODELS)[number];
+
 export interface IPayment {
   _id: Types.ObjectId;
+  bookingModel: PaymentBookingModel;
   bookingId: Types.ObjectId;
   gateway: "sslcommerz";
   tranId: string;
@@ -33,7 +38,8 @@ export interface IPayment {
 
 const paymentSchema = new Schema<IPayment>(
   {
-    bookingId: { type: Schema.Types.ObjectId, ref: "Booking", required: true, index: true },
+    bookingModel: { type: String, enum: PAYMENT_BOOKING_MODELS, default: "Booking" },
+    bookingId: { type: Schema.Types.ObjectId, refPath: "bookingModel", required: true, index: true },
     gateway: { type: String, default: "sslcommerz" },
     tranId: { type: String, required: true, unique: true },
     amount: { type: Number, required: true },

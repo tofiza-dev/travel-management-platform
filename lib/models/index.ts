@@ -14,3 +14,7 @@ export * from "./AuditLog";
 export * from "./EmailLog";
 export * from "./Settings";
 export * from "./HomeContent";
+export * from "./FlightBooking";
+export * from "./FlightSearch";
+export * from "./FlightMarkupRule";
+export * from "./SupplierCallLog";
