@@ -251,7 +251,12 @@ export function normaliseRequest(req: FlightSearchRequest): FlightSearchRequest 
 }
 
 export function hashRequest(req: FlightSearchRequest): string {
-  return createHash("sha256").update(JSON.stringify(normaliseRequest(req))).digest("hex");
+  // The supplier (and its host) is part of the key: results and their opaque
+  // refs from fixtures or another environment must never be reused live.
+  // process.env, not `env`: hashing must not require the whole server config.
+  const source =
+    process.env.FLIGHT_SUPPLIER === "fixtures" ? "fixtures" : `live:${process.env.FLIGHT_API_SEARCH_URL ?? ""}`;
+  return createHash("sha256").update(source).update(JSON.stringify(normaliseRequest(req))).digest("hex");
 }
 
 // ─── Search ──────────────────────────────────────────────────────────────────

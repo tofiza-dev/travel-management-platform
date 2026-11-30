@@ -24,6 +24,21 @@
         "MONGODB_URI": "mongodb://127.0.0.1:27017/?replicaSet=rs0",
         "MONGODB_DB_NAME": "tofiza_local"
       }
+    },
+    {
+      "name": "flights-live",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000,
+      "env": {
+        "FLIGHT_SUPPLIER": "live",
+        "NEXT_PUBLIC_FLIGHTS_MODE": "on",
+        "MONGODB_URI": "mongodb://127.0.0.1:27017/?replicaSet=rs0",
+        "MONGODB_DB_NAME": "tofiza_local"
+      }
     }
   ]
 }
