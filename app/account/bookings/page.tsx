@@ -63,7 +63,8 @@ async function Body({
     <>
       <FilterTabs basePath="/account/bookings" param="filter" current={filter} tabs={TABS} />
 
-      {bookings.length === 0 ? (
+      {bookings.length === 0 && flights.length > 0 ? null : bookings.length === 0 ? (
+        // Only when there is nothing at all — "No upcoming trips" above a list of flights would be wrong.
         <div className="bg-white rounded-2xl border border-slate-200">
           <EmptyState
             icon={Bookmark}

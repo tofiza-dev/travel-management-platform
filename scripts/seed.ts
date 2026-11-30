@@ -5,9 +5,13 @@
  *
  *   npm run seed         → wipe and reseed
  *   npm run seed -- --keep-users
+ *
+ * It deletes every collection first, so it only runs against a MongoDB on this
+ * machine (scripts/_local-db.ts; set ALLOW_REMOTE_TEST_DB=1 to override on
+ * purpose). Target database: MONGODB_DB_NAME from .env.test.local, or set
+ * MONGODB_DB_NAME=tofiza_local inline to seed the dev-server database.
  */
-import { loadEnvConfig } from "@next/env";
-loadEnvConfig(process.cwd());
+import "./_local-db";
 
 import mongoose, { type HydratedDocument } from "mongoose";
 import bcrypt from "bcryptjs";
