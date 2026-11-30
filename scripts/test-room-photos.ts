@@ -1,8 +1,7 @@
 /** Browser regression against a running app and seeded vendor. Uses temporary records only.
  * Run: npx tsx scripts/test-room-photos.ts (ROOM_TEST_BASE defaults to localhost:3100).
  */
-import { loadEnvConfig } from "@next/env";
-loadEnvConfig(process.cwd());
+import "./_local-db";
 
 import assert from "node:assert/strict";
 import mongoose from "mongoose";

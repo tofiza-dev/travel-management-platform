@@ -1,6 +1,5 @@
 /** Disbursement flow and cross-vendor isolation, against the real database. */
-import { loadEnvConfig } from "@next/env";
-loadEnvConfig(process.cwd());
+import "./_local-db";
 
 import mongoose from "mongoose";
 import { connectDB, withTransaction } from "@/lib/db/connect";

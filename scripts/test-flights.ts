@@ -2,8 +2,7 @@
  * Flight booking flow against the real database with a fake supplier.
  * Prints SKIP and exits 0 when no database is reachable.
  */
-import { loadEnvConfig } from "@next/env";
-loadEnvConfig(process.cwd());
+import "./_local-db";
 // Pretend the gateway is configured; its HTTP calls are stubbed below.
 process.env.SSLCOMMERZ_STORE_ID ||= "test_store";
 process.env.SSLCOMMERZ_STORE_PASSWORD ||= "test_pass";

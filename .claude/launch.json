@@ -20,7 +20,9 @@
       "port": 3000,
       "env": {
         "FLIGHT_SUPPLIER": "fixtures",
-        "NEXT_PUBLIC_FLIGHTS_MODE": "on"
+        "NEXT_PUBLIC_FLIGHTS_MODE": "on",
+        "MONGODB_URI": "mongodb://127.0.0.1:27017/?replicaSet=rs0",
+        "MONGODB_DB_NAME": "tofiza_local"
       }
     }
   ]

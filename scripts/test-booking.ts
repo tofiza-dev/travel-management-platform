@@ -1,6 +1,5 @@
 /** End-to-end exercise of the booking flow against the real database. */
-import { loadEnvConfig } from "@next/env";
-loadEnvConfig(process.cwd());
+import "./_local-db";
 
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/connect";

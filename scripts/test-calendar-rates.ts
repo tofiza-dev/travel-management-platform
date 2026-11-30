@@ -2,8 +2,7 @@
  * Uses disposable hotel, room and inventory records. Set CALENDAR_TEST_BASE
  * to test a production server (default http://localhost:3100).
  */
-import { loadEnvConfig } from "@next/env";
-loadEnvConfig(process.cwd());
+import "./_local-db";
 
 import assert from "node:assert/strict";
 import mongoose from "mongoose";

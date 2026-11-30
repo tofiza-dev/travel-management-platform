@@ -6,8 +6,7 @@
  * Builds its own throwaway room under an existing hotel, a year out, and removes
  * everything it made — it never touches real inventory or bookings.
  */
-import { loadEnvConfig } from "@next/env";
-loadEnvConfig(process.cwd());
+import "./_local-db";
 
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/connect";
