@@ -1,0 +1,393 @@
+{
+ "request": {
+  "BookingWiseContactInfo": {},
+  "passengerInfoes": [
+   {
+    "nameElement": {
+     "title": "Mr",
+     "firstName": "Test",
+     "lastName": "Passenger",
+     "middleName": ""
+    },
+    "contactInfo": {
+     "email": "test@example.com",
+     "phone": "1700000000",
+     "phoneCountryCode": "+88",
+     "countryCode": "BD",
+     "cityName": "Dhaka"
+    },
+    "documentInfo": {
+     "documentType": "",
+     "documentNumber": "X0000000",
+     "expireDate": "2040-05-30",
+     "frequentFlyerNumber": "",
+     "issuingCountry": "BD",
+     "nationality": "BD",
+     "passportCopy": "",
+     "visaCopy": "",
+     "postCode": ""
+    },
+    "passengerType": "ADT",
+    "gender": "Male",
+    "dateOfBirth": "2000-05-21",
+    "passengerKey": "",
+    "isLeadPassenger": true,
+    "isQuickPassenger": false,
+    "passportCopy": "",
+    "meal": null,
+    "aCMExtraServices": [],
+    "flightAncillary": null
+   }
+  ],
+  "taxRedemptions": [],
+  "priceCodeRef": "RlNUNjM5MTk3NzcyNTM4NjY4MTcyLTYzOTE5Nzk4OTMzODQ4MzA3N3xSbE5VTmpNNU1UazNOemN5TlRNNE5qWTRNVGN5TFRZek9URTVOems0T0RVek9UWTVNVEV6TkNNd0l6RT18QW1hZGV1cw==",
+  "uniqueTransID": "FST639197772538668172",
+  "itemCodeRef": "RlNUNjM5MTk3NzcyNTM4NjY4MTcyLTYzOTE5Nzk4ODUzOTY5MTEzNHxSbE5VTmpNNU1UazNOemN5TlRNNE5qWTRNVGN5TFRZek9URTVOems0T0RVek9UWTVNVEV6TkNNd0l6RT18QW1hZGV1cw=="
+ },
+ "response": {
+  "item1": {
+   "warnings": null,
+   "passengerInfoes": [
+    {
+     "nameElement": {
+      "title": "Mr",
+      "firstName": "Test",
+      "lastName": "Passenger",
+      "middleName": ""
+     },
+     "contactInfo": {
+      "email": "test@example.com",
+      "phone": "1700000000",
+      "phoneCountryCode": "+88",
+      "countryCode": "BD",
+      "cityName": "Dhaka"
+     },
+     "documentInfo": {
+      "documentType": "",
+      "documentNumber": "X0000000",
+      "expireDate": "2040-05-30",
+      "frequentFlyerNumber": "",
+      "issuingCountry": "BD",
+      "nationality": "BD"
+     },
+     "passengerVisaInfo": {
+      "visaType": null,
+      "visaNumber": null,
+      "placeOfBirth": null,
+      "placeOfIssue": null,
+      "expireDate": null,
+      "issueDate": null,
+      "nationality": null,
+      "applicableCountry": null,
+      "issuingCountry": null,
+      "frequentFlyerNumber": "",
+      "passengerInfoId": 0
+     },
+     "passengerType": "ADT",
+     "gender": "Male",
+     "dateOfBirth": "2000-05-21T00:00:00",
+     "passengerKey": null,
+     "aCMExtraServices": null
+    }
+   ],
+   "flightInfo": {
+    "directions": [
+     [
+      {
+       "from": "DAC",
+       "to": "DXB",
+       "fromAirport": "Hazrat Shahjalal International Airport",
+       "toAirport": "Dubai International Airport",
+       "platingCarrierCode": "SQ",
+       "platingCarrierName": "Singapore Airlines",
+       "stops": 1,
+       "segments": [
+        {
+         "from": "DAC",
+         "fromAirport": "Hazrat Shahjalal International Airport",
+         "to": "SIN",
+         "toAirport": "Singapore Changi Airport",
+         "group": 0,
+         "departure": "2026-10-19 23:55:00",
+         "arrival": "2026-10-20 06:00:00",
+         "airline": "SQ",
+         "flightNumber": "447",
+         "segmentCodeRef": "MSMxIzA=",
+         "details": [
+          {
+           "origin": "DAC",
+           "originName": "Hazrat Shahjalal International Airport",
+           "originTerminal": "2",
+           "destination": "SIN",
+           "destinationName": "Singapore Changi Airport",
+           "destinationTerminal": "0",
+           "departure": "2026-10-19 23:55:00",
+           "arrival": "2026-10-20 06:00:00",
+           "flightTime": "04h 05m",
+           "travelTime": "04h 05m",
+           "equipment": "Boeing-787"
+          }
+         ],
+         "serviceClass": "Economy",
+         "plane": [
+          "Boeing-787"
+         ],
+         "duration": [
+          "04h 05m"
+         ],
+         "techStops": [
+          0
+         ],
+         "bookingClass": "N",
+         "bookingCount": null,
+         "handBaggage": "7 KG",
+         "baggage": [
+          {
+           "units": "Kg",
+           "amount": 25.0,
+           "passengerTypeCode": "ADT"
+          }
+         ],
+         "fareBasisCode": "N15BDRA",
+         "airlineCode": "SQ",
+         "cabinClass": null
+        },
+        {
+         "from": "SIN",
+         "fromAirport": "Singapore Changi Airport",
+         "to": "DXB",
+         "toAirport": "Dubai International Airport",
+         "group": 0,
+         "departure": "2026-10-20 14:40:00",
+         "arrival": "2026-10-20 18:00:00",
+         "airline": "SQ",
+         "flightNumber": "494",
+         "segmentCodeRef": "MSMxIzE=",
+         "details": [
+          {
+           "origin": "SIN",
+           "originName": "Singapore Changi Airport",
+           "originTerminal": "3",
+           "destination": "DXB",
+           "destinationName": "Dubai International Airport",
+           "destinationTerminal": "1",
+           "departure": "2026-10-20 14:40:00",
+           "arrival": "2026-10-20 18:00:00",
+           "flightTime": "07h 20m",
+           "travelTime": "07h 20m",
+           "equipment": "Airbus-388"
+          }
+         ],
+         "serviceClass": "Economy",
+         "plane": [
+          "Airbus-388"
+         ],
+         "duration": [
+          "07h 20m"
+         ],
+         "techStops": [
+          0
+         ],
+         "bookingClass": "N",
+         "bookingCount": null,
+         "handBaggage": "7 KG",
+         "baggage": [
+          {
+           "units": "Kg",
+           "amount": 25.0,
+           "passengerTypeCode": "ADT"
+          }
+         ],
+         "fareBasisCode": "N15BDRA",
+         "airlineCode": "SQ",
+         "cabinClass": null
+        }
+       ],
+       "travelTime": null,
+       "otherCarrierCodes": null
+      }
+     ],
+     [
+      {
+       "from": "DXB",
+       "to": "SIN",
+       "fromAirport": "Dubai International Airport",
+       "toAirport": "Singapore Changi Airport",
+       "platingCarrierCode": "SQ",
+       "platingCarrierName": "Singapore Airlines",
+       "stops": 0,
+       "segments": [
+        {
+         "from": "DXB",
+         "fromAirport": "Dubai International Airport",
+         "to": "SIN",
+         "toAirport": "Singapore Changi Airport",
+         "group": 1,
+         "departure": "2026-12-30 19:50:00",
+         "arrival": "2026-12-31 07:15:00",
+         "airline": "SQ",
+         "flightNumber": "495",
+         "segmentCodeRef": "MSMyIzA=",
+         "details": [
+          {
+           "origin": "DXB",
+           "originName": "Dubai International Airport",
+           "originTerminal": "1",
+           "destination": "SIN",
+           "destinationName": "Singapore Changi Airport",
+           "destinationTerminal": "0",
+           "departure": "2026-12-30 19:50:00",
+           "arrival": "2026-12-31 07:15:00",
+           "flightTime": "07h 25m",
+           "travelTime": "07h 25m",
+           "equipment": "Airbus-388"
+          }
+         ],
+         "serviceClass": "Economy",
+         "plane": [
+          "Airbus-388"
+         ],
+         "duration": [
+          "07h 25m"
+         ],
+         "techStops": [
+          0
+         ],
+         "bookingClass": "Y",
+         "bookingCount": null,
+         "handBaggage": "7 KG",
+         "baggage": [
+          {
+           "units": "Kg",
+           "amount": 30.0,
+           "passengerTypeCode": "ADT"
+          }
+         ],
+         "fareBasisCode": "YIFSQ",
+         "airlineCode": "SQ",
+         "cabinClass": null
+        }
+       ],
+       "travelTime": null,
+       "otherCarrierCodes": null
+      }
+     ]
+    ],
+    "bookingComponents": [
+     {
+      "discountPrice": 0.0,
+      "totalPrice": 303934.0,
+      "basePrice": 284523.0,
+      "totalExtraServicePrice": 0.0,
+      "taxes": 18517.0,
+      "ait": 894.0,
+      "fareReference": "",
+      "agentAdditionalPrice": 0.0
+     }
+    ],
+    "passengerFares": {
+     "adt": {
+      "discountPrice": 0.0,
+      "ait": 894.0,
+      "totalPrice": 303934.0,
+      "basePrice": 284523.0,
+      "equivalentBasePrice": 284523.0,
+      "taxes": 18517.0,
+      "serviceCharge": 0.0,
+      "taxesBreakdown": [
+       {
+        "category": "BD",
+        "amount": 500.0
+       },
+       {
+        "category": "YR",
+        "amount": 2467.0
+       },
+       {
+        "category": "E5",
+        "amount": 446.0
+       },
+       {
+        "category": "OW",
+        "amount": 2500.0
+       },
+       {
+        "category": "P7",
+        "amount": 1234.0
+       },
+       {
+        "category": "P8",
+        "amount": 1234.0
+       },
+       {
+        "category": "UT",
+        "amount": 4000.0
+       },
+       {
+        "category": "L7",
+        "amount": 287.0
+       },
+       {
+        "category": "SG",
+        "amount": 1146.0
+       },
+       {
+        "category": "AE",
+        "amount": 2519.0
+       },
+       {
+        "category": "F6",
+        "amount": 1680.0
+       },
+       {
+        "category": "TP",
+        "amount": 168.0
+       },
+       {
+        "category": "ZR",
+        "amount": 336.0
+       }
+      ],
+      "taxCommissionBreakdowns": [],
+      "fareType": 1
+     },
+     "cnn": null,
+     "inf": null,
+     "ins": null,
+     "chd": null
+    },
+    "passengerCounts": {
+     "adt": 1,
+     "chd": 0,
+     "cnn": 0,
+     "inf": 0,
+     "ins": 0
+    }
+   },
+   "pnr": "82BW94",
+   "airlinesPNR": [
+    "82BW94"
+   ],
+   "bookingRefNumber": "82BW94",
+   "ticketingTimeLimit": null,
+   "bookingStatus": "Created",
+   "message": "",
+   "itemCodeRef": "RlNUNjM5MTk3NzcyNTM4NjY4MTcyLTYzOTE5Nzk4ODUzOTY5MTEzNHxSbE5VTmpNNU1UazNOemN5TlRNNE5qWTRNVGN5TFRZek9URTVOems0T0RVek9UWTVNVEV6TkNNd0l6RT18QW1hZGV1cw==",
+   "priceCodeRef": "RlNUNjM5MTk3NzcyNTM4NjY4MTcyLTYzOTE5Nzk4OTMzODQ4MzA3N3xSbE5VTmpNNU1UazNOemN5TlRNNE5qWTRNVGN5TFRZek9URTVOems0T0RVek9UWTVNVEV6TkNNd0l6RT18QW1hZGV1cw==",
+   "bookingCodeRef": "RlNUNjM5MTk3NzcyNTM4NjY4MTcyLTYzOTE5Nzk4OTU2NDIxMjYzN3w4MkJXOTR8QW1hZGV1cw==",
+   "uniqueTransID": "FST639197772538668172"
+  },
+  "item2": {
+   "apiRef": 4,
+   "uniqueTransID": "FST639197772538668172",
+   "isSuccess": true,
+   "requestTime": "16-Jul-2026 11:42:36 AM",
+   "responseTime": "16-Jul-2026 11:42:48 AM",
+   "conversionTime": "16-Jul-2026 11:42:48 AM",
+   "timeTicks": 639197989564212637,
+   "message": null,
+   "isMessageShow": true,
+   "ticketType": null
+  }
+ }
+}

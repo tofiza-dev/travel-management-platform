@@ -2,12 +2,18 @@ import { connectDB } from "@/lib/db/connect";
 import { Payment } from "@/lib/models/Payment";
 import { Booking } from "@/lib/models/Booking";
 import { validatePayment } from "@/lib/services/sslcommerz";
+import { FlightBooking } from "@/lib/models/FlightBooking";
 import { confirmBooking, failBooking } from "@/lib/services/booking-flow";
+import { failFlightPayment, flightPaid } from "@/lib/flights/booking-flow";
 
 export interface SettleResult {
   ok: boolean;
   ref?: string;
   reason?: string;
+  /** The payment belonged to a flight booking — callers redirect to /book/flight. */
+  flight?: boolean;
+  /** Flight paid but cannot be ticketed; a refund is on its way. */
+  refunding?: boolean;
 }
 
 /**
@@ -25,11 +31,21 @@ export async function settlePayment(fields: Record<string, string>): Promise<Set
   const payment = await Payment.findOne({ tranId });
   if (!payment) return { ok: false, reason: "Unknown transaction." };
 
-  const booking = await Booking.findById(payment.bookingId);
+  // Flight payments take their own path through the same validation below.
+  const isFlight = payment.bookingModel === "FlightBooking";
+
+  const booking = isFlight
+    ? await FlightBooking.findById(payment.bookingId)
+    : await Booking.findById(payment.bookingId);
   if (!booking) return { ok: false, reason: "Booking not found." };
 
   // Already settled — the IPN and the redirect both arrive, in any order.
   if (payment.status === "success") {
+    if (isFlight) {
+      // Idempotent: repairs a booking whose first `flightPaid` call never finished.
+      const again = await flightPaid(String(booking._id), String(payment._id));
+      return { ok: again.ok, ref: booking.ref, flight: true, refunding: again.refunding };
+    }
     return { ok: true, ref: booking.ref };
   }
 
@@ -39,8 +55,12 @@ export async function settlePayment(fields: Record<string, string>): Promise<Set
     payment.failureReason = fields.error || gatewayStatus;
     payment.gatewayPayload = fields;
     await payment.save();
-    await failBooking(String(booking._id), `Payment ${gatewayStatus.toLowerCase()}`);
-    return { ok: false, ref: booking.ref, reason: payment.failureReason };
+    if (isFlight) {
+      await failFlightPayment(String(booking._id), `Payment ${gatewayStatus.toLowerCase()}`);
+    } else {
+      await failBooking(String(booking._id), `Payment ${gatewayStatus.toLowerCase()}`);
+    }
+    return { ok: false, ref: booking.ref, reason: payment.failureReason, ...(isFlight ? { flight: true } : {}) };
   }
 
   if (!valId) return { ok: false, ref: booking.ref, reason: "No validation id supplied." };
@@ -51,8 +71,12 @@ export async function settlePayment(fields: Record<string, string>): Promise<Set
     payment.failureReason = validation.error ?? `Gateway status ${validation.status}`;
     payment.gatewayPayload = fields;
     await payment.save();
-    await failBooking(String(booking._id), "Payment could not be validated");
-    return { ok: false, ref: booking.ref, reason: payment.failureReason };
+    if (isFlight) {
+      await failFlightPayment(String(booking._id), "Payment could not be validated");
+    } else {
+      await failBooking(String(booking._id), "Payment could not be validated");
+    }
+    return { ok: false, ref: booking.ref, reason: payment.failureReason, ...(isFlight ? { flight: true } : {}) };
   }
 
   // Never trust the posted amount — compare the gateway's own answer with what
@@ -67,7 +91,10 @@ export async function settlePayment(fields: Record<string, string>): Promise<Set
     payment.gatewayPayload = { fields, validation: validation.raw };
     await payment.save();
     console.error("[payments] validation mismatch on", payment.tranId, payment.failureReason);
-    return { ok: false, ref: booking.ref, reason: "The payment details did not match this booking." };
+    return {
+      ok: false, ref: booking.ref, reason: "The payment details did not match this booking.",
+      ...(isFlight ? { flight: true } : {}),
+    };
   }
 
   payment.status = "success";
@@ -78,6 +105,19 @@ export async function settlePayment(fields: Record<string, string>): Promise<Set
   payment.validatedAt = new Date();
   payment.gatewayPayload = { fields, validation: validation.raw };
   await payment.save();
+
+  if (isFlight) {
+    const paid = await flightPaid(String(booking._id), String(payment._id));
+    if (paid.refunding) {
+      payment.failureReason = "Paid but the flight could not be ticketed — refund due.";
+      await payment.save();
+      return {
+        ok: false, ref: booking.ref, flight: true, refunding: true,
+        reason: "We could not complete this booking, so your payment is being refunded in full.",
+      };
+    }
+    return { ok: paid.ok, ref: booking.ref, flight: true };
+  }
 
   const outcome = await confirmBooking(String(booking._id), String(payment._id));
 

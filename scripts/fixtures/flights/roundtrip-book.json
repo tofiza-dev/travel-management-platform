@@ -1,0 +1,858 @@
+{
+ "request": {
+  "passengerInfoes": [
+   {
+    "nameElement": {
+     "title": "Mr",
+     "firstName": "Test",
+     "lastName": "Passenger"
+    },
+    "gender": "Male",
+    "passengerType": "ADT",
+    "dateOfBirth": "1998-08-11",
+    "documentInfo": {
+     "documentNumber": "X0000000",
+     "expireDate": "2030-07-01",
+     "documentType": "",
+     "frequentFlyerNumber": "",
+     "issuingCountry": "BD",
+     "nationality": "BD",
+     "passportCopy": "",
+     "visaCopy": "",
+     "postCode": ""
+    },
+    "contactInfo": {
+     "phone": "1700000000",
+     "email": "test@example.com",
+     "phoneCountryCode": "+91",
+     "countryCode": "IN"
+    },
+    "isLeadPassenger": true,
+    "aCMExtraServices": []
+   },
+   {
+    "nameElement": {
+     "title": "Mrs",
+     "firstName": "Test",
+     "lastName": "Passenger"
+    },
+    "gender": "Female",
+    "passengerType": "ADT",
+    "dateOfBirth": "2000-09-27",
+    "documentInfo": {
+     "documentNumber": "X0000000",
+     "expireDate": "2032-02-17",
+     "documentType": "",
+     "frequentFlyerNumber": "",
+     "issuingCountry": "IN",
+     "nationality": "IN",
+     "passportCopy": "",
+     "visaCopy": "",
+     "postCode": ""
+    },
+    "contactInfo": {
+     "phone": "1700000000",
+     "email": "test@example.com",
+     "phoneCountryCode": "+91",
+     "countryCode": "IN"
+    },
+    "isLeadPassenger": true,
+    "aCMExtraServices": []
+   },
+   {
+    "nameElement": {
+     "title": "Mstr",
+     "firstName": "Test",
+     "lastName": "Passenger"
+    },
+    "gender": "Male",
+    "passengerType": "CNN",
+    "dateOfBirth": "2021-02-19",
+    "documentInfo": {
+     "documentNumber": "X0000000",
+     "expireDate": "2030-03-12",
+     "documentType": "",
+     "frequentFlyerNumber": "",
+     "issuingCountry": "IN",
+     "nationality": "IN",
+     "passportCopy": "",
+     "visaCopy": "",
+     "postCode": ""
+    },
+    "contactInfo": {
+     "phone": "1700000000",
+     "email": "test@example.com",
+     "phoneCountryCode": "+91",
+     "countryCode": "IN"
+    },
+    "isLeadPassenger": true,
+    "aCMExtraServices": []
+   },
+   {
+    "nameElement": {
+     "title": "Mstr",
+     "firstName": "Test",
+     "lastName": "Passenger"
+    },
+    "gender": "Male",
+    "passengerType": "INF",
+    "dateOfBirth": "2024-07-17",
+    "documentInfo": {
+     "documentNumber": "X0000000",
+     "expireDate": "2031-08-29",
+     "documentType": "",
+     "frequentFlyerNumber": "",
+     "issuingCountry": "IN",
+     "nationality": "IN",
+     "passportCopy": "",
+     "visaCopy": "",
+     "postCode": ""
+    },
+    "contactInfo": {
+     "phone": "1700000000",
+     "email": "test@example.com",
+     "phoneCountryCode": "+91",
+     "countryCode": "IN"
+    },
+    "isLeadPassenger": true,
+    "aCMExtraServices": []
+   },
+   {
+    "nameElement": {
+     "title": "Ms",
+     "firstName": "Test",
+     "lastName": "Passenger"
+    },
+    "gender": "Female",
+    "passengerType": "CHD",
+    "dateOfBirth": "2019-02-19",
+    "documentInfo": {
+     "documentNumber": "X0000000",
+     "expireDate": "2030-09-25",
+     "documentType": "",
+     "frequentFlyerNumber": "",
+     "issuingCountry": "IN",
+     "nationality": "IN",
+     "passportCopy": "",
+     "visaCopy": "",
+     "postCode": ""
+    },
+    "contactInfo": {
+     "phone": "1700000000",
+     "email": "test@example.com",
+     "phoneCountryCode": "+91",
+     "countryCode": "IN"
+    },
+    "isLeadPassenger": true,
+    "aCMExtraServices": []
+   }
+  ],
+  "agentInfo": {
+   "agentName": "Arif Hosen",
+   "agentAddress": "Test",
+   "agentEmail": "test@example.com",
+   "phone": "1700000000",
+   "phoneCountryCode": "+91",
+   "countryName": "India",
+   "countryCode": "IN"
+  },
+  "taxRedemptions": [],
+  "priceCodeRef": "RlNUNjM4ODQ1NDk5NTgyNzYzOTUyLTYzODg0NTcxNjg5OTg2MjgwNHxSbE5VTmpNNE9EUTFORGs1TlRneU56WXpPVFV5TFRZek9EZzBOVGN4TmpnNU9UZzJNamd3Tkh3eUxUSXRNWHc9fFVTQmFuZ2xh",
+  "uniqueTransID": "FST638845499582763952",
+  "itemCodeRef": "RlNUNjM4ODQ1NDk5NTgyNzYzOTUyLTYzODg0NTcxNTU4MjkyNDI2MHxSbE5VTmpNNE9EUTFORGs1TlRneU56WXpPVFV5TFRZek9EZzBOVGN4TlRVNE1qa3lOREkyTUMxTllXNTFZV3g4WlRFelpqa3daV010WVdSaFlTMDBNMlk1TFRnMVl6SXRZVGcxWVRVM01UVXlNVEF4ZkE9PXxVU0JhbmdsYQ==",
+  "commissionOnTaxes": []
+ },
+ "response": {
+  "item1": {
+   "warnings": [
+    " "
+   ],
+   "passengerInfoes": [
+    {
+     "nameElement": {
+      "title": "Mr",
+      "firstName": "Test",
+      "lastName": "Passenger",
+      "middleName": ""
+     },
+     "contactInfo": {
+      "email": "test@example.com",
+      "phone": "1700000000",
+      "phoneCountryCode": "+91",
+      "countryCode": "IN",
+      "cityName": "Dhaka"
+     },
+     "documentInfo": {
+      "documentType": "",
+      "documentNumber": "X0000000",
+      "expireDate": "2030-07-01",
+      "frequentFlyerNumber": "",
+      "issuingCountry": "BD",
+      "nationality": "BD"
+     },
+     "passengerType": "ADT",
+     "gender": "Male",
+     "dateOfBirth": "1998-08-11T00:00:00",
+     "passengerKey": "6812",
+     "aCMExtraServices": null
+    },
+    {
+     "nameElement": {
+      "title": "Mrs",
+      "firstName": "Test",
+      "lastName": "Passenger",
+      "middleName": ""
+     },
+     "contactInfo": {
+      "email": "test@example.com",
+      "phone": "1700000000",
+      "phoneCountryCode": "+91",
+      "countryCode": "IN",
+      "cityName": "Dhaka"
+     },
+     "documentInfo": {
+      "documentType": "",
+      "documentNumber": "X0000000",
+      "expireDate": "2032-02-17",
+      "frequentFlyerNumber": "",
+      "issuingCountry": "IN",
+      "nationality": "IN"
+     },
+     "passengerType": "ADT",
+     "gender": "Female",
+     "dateOfBirth": "2000-09-27T00:00:00",
+     "passengerKey": "6835",
+     "aCMExtraServices": null
+    },
+    {
+     "nameElement": {
+      "title": "Mstr",
+      "firstName": "Test",
+      "lastName": "Passenger",
+      "middleName": ""
+     },
+     "contactInfo": {
+      "email": "test@example.com",
+      "phone": "1700000000",
+      "phoneCountryCode": "+91",
+      "countryCode": "IN",
+      "cityName": "Dhaka"
+     },
+     "documentInfo": {
+      "documentType": "",
+      "documentNumber": "X0000000",
+      "expireDate": "2030-03-12",
+      "frequentFlyerNumber": "",
+      "issuingCountry": "IN",
+      "nationality": "IN"
+     },
+     "passengerType": "CNN",
+     "gender": "Male",
+     "dateOfBirth": "2021-02-19T00:00:00",
+     "passengerKey": "6858",
+     "aCMExtraServices": null
+    },
+    {
+     "nameElement": {
+      "title": "Mstr",
+      "firstName": "Test",
+      "lastName": "Passenger",
+      "middleName": ""
+     },
+     "contactInfo": {
+      "email": "test@example.com",
+      "phone": "1700000000",
+      "phoneCountryCode": "+91",
+      "countryCode": "IN",
+      "cityName": "Dhaka"
+     },
+     "documentInfo": {
+      "documentType": "",
+      "documentNumber": "X0000000",
+      "expireDate": "2031-08-29",
+      "frequentFlyerNumber": "",
+      "issuingCountry": "IN",
+      "nationality": "IN"
+     },
+     "passengerType": "INF",
+     "gender": "Male",
+     "dateOfBirth": "2024-07-17T00:00:00",
+     "passengerKey": "6881",
+     "aCMExtraServices": null
+    },
+    {
+     "nameElement": {
+      "title": "Ms",
+      "firstName": "Test",
+      "lastName": "Passenger",
+      "middleName": ""
+     },
+     "contactInfo": {
+      "email": "test@example.com",
+      "phone": "1700000000",
+      "phoneCountryCode": "+91",
+      "countryCode": "IN",
+      "cityName": "Dhaka"
+     },
+     "documentInfo": {
+      "documentType": "",
+      "documentNumber": "X0000000",
+      "expireDate": "2030-09-25",
+      "frequentFlyerNumber": "",
+      "issuingCountry": "IN",
+      "nationality": "IN"
+     },
+     "passengerType": "CHD",
+     "gender": "Female",
+     "dateOfBirth": "2019-02-19T00:00:00",
+     "passengerKey": "6904",
+     "aCMExtraServices": null
+    }
+   ],
+   "flightInfo": {
+    "directions": [
+     [
+      {
+       "from": "CGP",
+       "to": "DXB",
+       "fromAirport": "Shah Amanat International Airport",
+       "toAirport": "Dubai International Airport",
+       "platingCarrierCode": "BS",
+       "platingCarrierName": "US-Bangla",
+       "stops": 1,
+       "segments": [
+        {
+         "from": "CGP",
+         "fromAirport": "Shah Amanat International Airport",
+         "to": "DAC",
+         "toAirport": "Hazrat Shahjalal International Airport",
+         "group": 1,
+         "departure": "2025-07-04 09:35:00",
+         "arrival": "2025-07-04 10:30:00",
+         "airline": "US-Bangla",
+         "flightNumber": "322",
+         "segmentCodeRef": "SVRfTmV3fEtCRFhCNk18LTQyMDM1",
+         "details": [
+          {
+           "origin": "CGP",
+           "originName": null,
+           "originTerminal": "1",
+           "destination": "DAC",
+           "destinationName": null,
+           "destinationTerminal": "1",
+           "departure": "2025-07-04 09:35:00",
+           "arrival": "2025-07-04 10:30:00",
+           "flightTime": "55m",
+           "travelTime": "55m",
+           "equipment": "Boeing 737-800"
+          }
+         ],
+         "serviceClass": "Y",
+         "plane": [
+          "Boeing 737-800"
+         ],
+         "duration": [
+          "55m"
+         ],
+         "techStops": [],
+         "bookingClass": "K",
+         "bookingCount": "",
+         "handBaggage": "7 KG",
+         "baggage": [
+          {
+           "units": "Kg",
+           "amount": 30,
+           "passengerTypeCode": "ADT"
+          },
+          {
+           "units": "Kg",
+           "amount": 30,
+           "passengerTypeCode": "CHD"
+          },
+          {
+           "units": "Kg",
+           "amount": 30,
+           "passengerTypeCode": "CNN"
+          },
+          {
+           "units": "Kg",
+           "amount": 10,
+           "passengerTypeCode": "INF"
+          }
+         ],
+         "fareBasisCode": "KBDXB6M",
+         "airlineCode": "BS",
+         "cabinClass": null
+        },
+        {
+         "from": "DAC",
+         "fromAirport": "Hazrat Shahjalal International Airport",
+         "to": "DXB",
+         "toAirport": "Dubai International Airport",
+         "group": 1,
+         "departure": "2025-07-04 21:55:00",
+         "arrival": "2025-07-05 01:25:00",
+         "airline": "US-Bangla",
+         "flightNumber": "341",
+         "segmentCodeRef": "SVRfTmV3fEtCRFhCNk18LTQyMDM2",
+         "details": [
+          {
+           "origin": "DAC",
+           "originName": null,
+           "originTerminal": "1",
+           "destination": "DXB",
+           "destinationName": null,
+           "destinationTerminal": "1",
+           "departure": "2025-07-04 21:55:00",
+           "arrival": "2025-07-05 01:25:00",
+           "flightTime": "5h 30m",
+           "travelTime": "5h 30m",
+           "equipment": "Boeing 737-800"
+          }
+         ],
+         "serviceClass": "Y",
+         "plane": [
+          "Boeing 737-800"
+         ],
+         "duration": [
+          "5h 30m"
+         ],
+         "techStops": [],
+         "bookingClass": "K",
+         "bookingCount": "",
+         "handBaggage": "7 KG",
+         "baggage": [
+          {
+           "units": "Kg",
+           "amount": 30,
+           "passengerTypeCode": "ADT"
+          },
+          {
+           "units": "Kg",
+           "amount": 30,
+           "passengerTypeCode": "CHD"
+          },
+          {
+           "units": "Kg",
+           "amount": 30,
+           "passengerTypeCode": "CNN"
+          },
+          {
+           "units": "Kg",
+           "amount": 10,
+           "passengerTypeCode": "INF"
+          }
+         ],
+         "fareBasisCode": "KBDXB6M",
+         "airlineCode": "BS",
+         "cabinClass": null
+        }
+       ],
+       "travelTime": null,
+       "otherCarrierCodes": null
+      }
+     ],
+     [
+      {
+       "from": "DXB",
+       "to": "CGP",
+       "fromAirport": "Dubai International Airport",
+       "toAirport": "Shah Amanat International Airport",
+       "platingCarrierCode": "BS",
+       "platingCarrierName": "US-Bangla",
+       "stops": 1,
+       "segments": [
+        {
+         "from": "DXB",
+         "fromAirport": "Dubai International Airport",
+         "to": "DAC",
+         "toAirport": "Hazrat Shahjalal International Airport",
+         "group": 1,
+         "departure": "2025-07-17 02:25:00",
+         "arrival": "2025-07-17 09:15:00",
+         "airline": "US-Bangla",
+         "flightNumber": "342",
+         "segmentCodeRef": "SVRfTmV3fElCRFhCNk18LTQyMDQ1",
+         "details": [
+          {
+           "origin": "DXB",
+           "originName": null,
+           "originTerminal": "1",
+           "destination": "DAC",
+           "destinationName": null,
+           "destinationTerminal": "1",
+           "departure": "2025-07-17 02:25:00",
+           "arrival": "2025-07-17 09:15:00",
+           "flightTime": "4h 50m",
+           "travelTime": "4h 50m",
+           "equipment": "Boeing 737-800"
+          }
+         ],
+         "serviceClass": "Y",
+         "plane": [
+          "Boeing 737-800"
+         ],
+         "duration": [
+          "4h 50m"
+         ],
+         "techStops": [],
+         "bookingClass": "I",
+         "bookingCount": "",
+         "handBaggage": "7 KG",
+         "baggage": [
+          {
+           "units": "Kg",
+           "amount": 40,
+           "passengerTypeCode": "ADT"
+          },
+          {
+           "units": "Kg",
+           "amount": 40,
+           "passengerTypeCode": "CHD"
+          },
+          {
+           "units": "Kg",
+           "amount": 40,
+           "passengerTypeCode": "CNN"
+          },
+          {
+           "units": "Kg",
+           "amount": 10,
+           "passengerTypeCode": "INF"
+          }
+         ],
+         "fareBasisCode": "IBDXB6M",
+         "airlineCode": "BS",
+         "cabinClass": null
+        },
+        {
+         "from": "DAC",
+         "fromAirport": "Hazrat Shahjalal International Airport",
+         "to": "CGP",
+         "toAirport": "Shah Amanat International Airport",
+         "group": 1,
+         "departure": "2025-07-17 15:00:00",
+         "arrival": "2025-07-17 15:55:00",
+         "airline": "US-Bangla",
+         "flightNumber": "109",
+         "segmentCodeRef": "SVRfTmV3fElCRFhCNk18LTQyMDQ2",
+         "details": [
+          {
+           "origin": "DAC",
+           "originName": null,
+           "originTerminal": "D",
+           "destination": "CGP",
+           "destinationName": null,
+           "destinationTerminal": "D",
+           "departure": "2025-07-17 15:00:00",
+           "arrival": "2025-07-17 15:55:00",
+           "flightTime": "55m",
+           "travelTime": "55m",
+           "equipment": "ATR 72 - 600"
+          }
+         ],
+         "serviceClass": "Y",
+         "plane": [
+          "ATR 72 - 600"
+         ],
+         "duration": [
+          "55m"
+         ],
+         "techStops": [],
+         "bookingClass": "I",
+         "bookingCount": "",
+         "handBaggage": "7 KG",
+         "baggage": [
+          {
+           "units": "Kg",
+           "amount": 40,
+           "passengerTypeCode": "ADT"
+          },
+          {
+           "units": "Kg",
+           "amount": 40,
+           "passengerTypeCode": "CHD"
+          },
+          {
+           "units": "Kg",
+           "amount": 40,
+           "passengerTypeCode": "CNN"
+          },
+          {
+           "units": "Kg",
+           "amount": 10,
+           "passengerTypeCode": "INF"
+          }
+         ],
+         "fareBasisCode": "IBDXB6M",
+         "airlineCode": "BS",
+         "cabinClass": null
+        }
+       ],
+       "travelTime": null,
+       "otherCarrierCodes": null
+      }
+     ]
+    ],
+    "bookingComponents": [
+     {
+      "discountPrice": 0,
+      "totalPrice": 206393,
+      "basePrice": 154858,
+      "totalExtraServicePrice": 0,
+      "taxes": 50968,
+      "ait": 567,
+      "fareReference": "",
+      "agentAdditionalPrice": 0
+     }
+    ],
+    "passengerFares": {
+     "adt": {
+      "discountPrice": 0,
+      "ait": 148,
+      "totalPrice": 54525,
+      "basePrice": 41295,
+      "equivalentBasePrice": 41295,
+      "taxes": 13082,
+      "serviceCharge": 0,
+      "taxesBreakdown": [
+       {
+        "category": "YQ",
+        "amount": 100
+       },
+       {
+        "category": "ZR",
+        "amount": 125
+       },
+       {
+        "category": "UT",
+        "amount": 4000
+       },
+       {
+        "category": "P8",
+        "amount": 1087
+       },
+       {
+        "category": "E5",
+        "amount": 441
+       },
+       {
+        "category": "BD",
+        "amount": 500
+       },
+       {
+        "category": "OW",
+        "amount": 2500
+       },
+       {
+        "category": "P7",
+        "amount": 1087
+       },
+       {
+        "category": "TP",
+        "amount": 125
+       },
+       {
+        "category": "ZR",
+        "amount": 125
+       },
+       {
+        "category": "AE",
+        "amount": 1870
+       },
+       {
+        "category": "F6",
+        "amount": 1122
+       }
+      ],
+      "taxCommissionBreakdowns": [],
+      "fareType": 1
+     },
+     "cnn": {
+      "discountPrice": 0,
+      "ait": 117,
+      "totalPrice": 42171,
+      "basePrice": 30972,
+      "equivalentBasePrice": 30972,
+      "taxes": 11082,
+      "serviceCharge": 0,
+      "taxesBreakdown": [
+       {
+        "category": "YQ",
+        "amount": 100
+       },
+       {
+        "category": "ZR",
+        "amount": 125
+       },
+       {
+        "category": "P8",
+        "amount": 1087
+       },
+       {
+        "category": "E5",
+        "amount": 441
+       },
+       {
+        "category": "BD",
+        "amount": 500
+       },
+       {
+        "category": "OW",
+        "amount": 2500
+       },
+       {
+        "category": "UT",
+        "amount": 2000
+       },
+       {
+        "category": "P7",
+        "amount": 1087
+       },
+       {
+        "category": "TP",
+        "amount": 125
+       },
+       {
+        "category": "ZR",
+        "amount": 125
+       },
+       {
+        "category": "AE",
+        "amount": 1870
+       },
+       {
+        "category": "F6",
+        "amount": 1122
+       }
+      ],
+      "taxCommissionBreakdowns": [],
+      "fareType": 1
+     },
+     "inf": {
+      "discountPrice": 0,
+      "ait": 37,
+      "totalPrice": 13001,
+      "basePrice": 10324,
+      "equivalentBasePrice": 10324,
+      "taxes": 2640,
+      "serviceCharge": 0,
+      "taxesBreakdown": [
+       {
+        "category": "YQ",
+        "amount": 100
+       },
+       {
+        "category": "P8",
+        "amount": 1087
+       },
+       {
+        "category": "P7",
+        "amount": 1087
+       },
+       {
+        "category": "E5",
+        "amount": 366
+       }
+      ],
+      "taxCommissionBreakdowns": [],
+      "fareType": 1
+     },
+     "ins": null,
+     "chd": {
+      "discountPrice": 0,
+      "ait": 117,
+      "totalPrice": 42171,
+      "basePrice": 30972,
+      "equivalentBasePrice": 30972,
+      "taxes": 11082,
+      "serviceCharge": 0,
+      "taxesBreakdown": [
+       {
+        "category": "YQ",
+        "amount": 100
+       },
+       {
+        "category": "ZR",
+        "amount": 125
+       },
+       {
+        "category": "P8",
+        "amount": 1087
+       },
+       {
+        "category": "E5",
+        "amount": 441
+       },
+       {
+        "category": "BD",
+        "amount": 500
+       },
+       {
+        "category": "OW",
+        "amount": 2500
+       },
+       {
+        "category": "UT",
+        "amount": 2000
+       },
+       {
+        "category": "P7",
+        "amount": 1087
+       },
+       {
+        "category": "TP",
+        "amount": 125
+       },
+       {
+        "category": "ZR",
+        "amount": 125
+       },
+       {
+        "category": "AE",
+        "amount": 1870
+       },
+       {
+        "category": "F6",
+        "amount": 1122
+       }
+      ],
+      "taxCommissionBreakdowns": [],
+      "fareType": 1
+     }
+    },
+    "passengerCounts": {
+     "adt": 2,
+     "chd": 1,
+     "cnn": 1,
+     "inf": 1,
+     "ins": 0
+    }
+   },
+   "pnr": "07YVSA",
+   "airlinesPNR": [
+    "07YVSA"
+   ],
+   "bookingRefNumber": "07YVSA",
+   "ticketingTimeLimit": "05/06/2025 18:24:38",
+   "bookingStatus": "Created",
+   "message": "Booking Confirmed",
+   "itemCodeRef": "RlNUNjM4ODQ1NDk5NTgyNzYzOTUyLTYzODg0NTcxNTU4MjkyNDI2MHxSbE5VTmpNNE9EUTFORGs1TlRneU56WXpPVFV5TFRZek9EZzBOVGN4TlRVNE1qa3lOREkyTUMxTllXNTFZV3g4WlRFelpqa3daV010WVdSaFlTMDBNMlk1TFRnMVl6SXRZVGcxWVRVM01UVXlNVEF4ZkE9PXxVU0JhbmdsYQ==",
+   "priceCodeRef": "RlNUNjM4ODQ1NDk5NTgyNzYzOTUyLTYzODg0NTcxNjg5OTg2MjgwNHxSbE5VTmpNNE9EUTFORGs1TlRneU56WXpPVFV5TFRZek9EZzBOVGN4TmpnNU9UZzJNamd3Tkh3eUxUSXRNWHc9fFVTQmFuZ2xh",
+   "bookingCodeRef": "RlNUNjM4ODQ1NDk5NTgyNzYzOTUyLTYzODg0NTcxODc1NDExOTgwN3wwN1lWU0F8VVNCYW5nbGE=",
+   "uniqueTransID": "FST638845499582763952"
+  },
+  "item2": {
+   "apiRef": 1,
+   "uniqueTransID": "FST638845499582763952",
+   "isSuccess": true,
+   "requestTime": "03-Jun-2025 06:24:35 PM",
+   "responseTime": "03-Jun-2025 06:24:44 PM",
+   "conversionTime": "03-Jun-2025 06:24:45 PM",
+   "timeTicks": 638845718754119800,
+   "message": null,
+   "isMessageShow": false,
+   "ticketType": null
+  }
+ }
+}

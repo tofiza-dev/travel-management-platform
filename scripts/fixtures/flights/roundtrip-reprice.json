@@ -1,0 +1,573 @@
+{
+ "request": {
+  "uniqueTransID": "FST638845499582763952",
+  "itemCodeRef": "RlNUNjM4ODQ1NDk5NTgyNzYzOTUyLTYzODg0NTcxNTU4MjkyNDI2MHxSbE5VTmpNNE9EUTFORGs1TlRneU56WXpPVFV5TFRZek9EZzBOVGN4TlRVNE1qa3lOREkyTUMxTllXNTFZV3g4WlRFelpqa3daV010WVdSaFlTMDBNMlk1TFRnMVl6SXRZVGcxWVRVM01UVXlNVEF4ZkE9PXxVU0JhbmdsYQ==",
+  "taxRedemptions": [],
+  "segmentCodeRefs": [
+   "SXRpbl8wfEtCRFhCNk18LTQyMDM1",
+   "SXRpbl8wfEtCRFhCNk18LTQyMDM2",
+   "SXRpbl82fElCRFhCNk18LTQyMDQ1",
+   "SXRpbl82fElCRFhCNk18LTQyMDQ2"
+  ],
+  "commissionOnTaxes": [],
+  "brandedFareRefs": ""
+ },
+ "response": {
+  "item1": {
+   "isPriceChanged": false,
+   "priceCodeRef": "RlNUNjM4ODQ1NDk5NTgyNzYzOTUyLTYzODg0NTcxNjg5OTg2MjgwNHxSbE5VTmpNNE9EUTFORGs1TlRneU56WXpPVFV5TFRZek9EZzBOVGN4TmpnNU9UZzJNamd3Tkh3eUxUSXRNWHc9fFVTQmFuZ2xh",
+   "currency": "BDT",
+   "newPartialPaymentAmount": 0,
+   "uniqueTransID": "FST638845499582763952",
+   "itemCodeRef": "RlNUNjM4ODQ1NDk5NTgyNzYzOTUyLTYzODg0NTcxNTU4MjkyNDI2MHxSbE5VTmpNNE9EUTFORGs1TlRneU56WXpPVFV5TFRZek9EZzBOVGN4TlRVNE1qa3lOREkyTUMxTllXNTFZV3g4WlRFelpqa3daV010WVdSaFlTMDBNMlk1TFRnMVl6SXRZVGcxWVRVM01UVXlNVEF4ZkE9PXxVU0JhbmdsYQ==",
+   "totalPrice": 206393,
+   "totalExtraServicePrice": 0,
+   "basePrice": 154858,
+   "eqivqlBasePrice": 154858,
+   "taxes": 50968,
+   "platingCarrierName": "US-Bangla",
+   "platingCarrier": "BS",
+   "refundable": true,
+   "directions": [
+    [
+     {
+      "from": "CGP",
+      "to": "DXB",
+      "fromAirport": "Shah Amanat International Airport",
+      "toAirport": "Dubai International Airport",
+      "platingCarrierCode": "BS",
+      "platingCarrierName": "US-Bangla",
+      "stops": 1,
+      "segments": [
+       {
+        "from": "CGP",
+        "fromAirport": "Shah Amanat International Airport",
+        "to": "DAC",
+        "toAirport": "Hazrat Shahjalal International Airport",
+        "group": 1,
+        "departure": "2025-07-04 09:35:00",
+        "arrival": "2025-07-04 10:30:00",
+        "airline": "US-Bangla",
+        "flightNumber": "322",
+        "segmentCodeRef": "SVRfTmV3fEtCRFhCNk18LTQyMDM1",
+        "details": [
+         {
+          "origin": "CGP",
+          "originName": null,
+          "originTerminal": "1",
+          "destination": "DAC",
+          "destinationName": null,
+          "destinationTerminal": "1",
+          "departure": "2025-07-04 09:35:00",
+          "arrival": "2025-07-04 10:30:00",
+          "flightTime": "55m",
+          "travelTime": "55m",
+          "equipment": "Boeing 737-800"
+         }
+        ],
+        "serviceClass": "Y",
+        "plane": [
+         "Boeing 737-800"
+        ],
+        "duration": [
+         "55m"
+        ],
+        "techStops": [],
+        "bookingClass": "K",
+        "bookingCount": "",
+        "handBaggage": "7 KG",
+        "baggage": [
+         {
+          "units": "Kg",
+          "amount": 30,
+          "passengerTypeCode": "ADT"
+         },
+         {
+          "units": "Kg",
+          "amount": 30,
+          "passengerTypeCode": "CHD"
+         },
+         {
+          "units": "Kg",
+          "amount": 30,
+          "passengerTypeCode": "CNN"
+         },
+         {
+          "units": "Kg",
+          "amount": 10,
+          "passengerTypeCode": "INF"
+         }
+        ],
+        "fareBasisCode": "KBDXB6M",
+        "airlineCode": "BS",
+        "cabinClass": "Economy"
+       },
+       {
+        "from": "DAC",
+        "fromAirport": "Hazrat Shahjalal International Airport",
+        "to": "DXB",
+        "toAirport": "Dubai International Airport",
+        "group": 1,
+        "departure": "2025-07-04 21:55:00",
+        "arrival": "2025-07-05 01:25:00",
+        "airline": "US-Bangla",
+        "flightNumber": "341",
+        "segmentCodeRef": "SVRfTmV3fEtCRFhCNk18LTQyMDM2",
+        "details": [
+         {
+          "origin": "DAC",
+          "originName": null,
+          "originTerminal": "1",
+          "destination": "DXB",
+          "destinationName": null,
+          "destinationTerminal": "1",
+          "departure": "2025-07-04 21:55:00",
+          "arrival": "2025-07-05 01:25:00",
+          "flightTime": "5h 30m",
+          "travelTime": "5h 30m",
+          "equipment": "Boeing 737-800"
+         }
+        ],
+        "serviceClass": "Y",
+        "plane": [
+         "Boeing 737-800"
+        ],
+        "duration": [
+         "5h 30m"
+        ],
+        "techStops": [],
+        "bookingClass": "K",
+        "bookingCount": "",
+        "handBaggage": "7 KG",
+        "baggage": [
+         {
+          "units": "Kg",
+          "amount": 30,
+          "passengerTypeCode": "ADT"
+         },
+         {
+          "units": "Kg",
+          "amount": 30,
+          "passengerTypeCode": "CHD"
+         },
+         {
+          "units": "Kg",
+          "amount": 30,
+          "passengerTypeCode": "CNN"
+         },
+         {
+          "units": "Kg",
+          "amount": 10,
+          "passengerTypeCode": "INF"
+         }
+        ],
+        "fareBasisCode": "KBDXB6M",
+        "airlineCode": "BS",
+        "cabinClass": "Economy"
+       }
+      ],
+      "travelTime": null,
+      "otherCarrierCodes": null
+     }
+    ],
+    [
+     {
+      "from": "DXB",
+      "to": "CGP",
+      "fromAirport": "Dubai International Airport",
+      "toAirport": "Shah Amanat International Airport",
+      "platingCarrierCode": "BS",
+      "platingCarrierName": "US-Bangla",
+      "stops": 1,
+      "segments": [
+       {
+        "from": "DXB",
+        "fromAirport": "Dubai International Airport",
+        "to": "DAC",
+        "toAirport": "Hazrat Shahjalal International Airport",
+        "group": 1,
+        "departure": "2025-07-17 02:25:00",
+        "arrival": "2025-07-17 09:15:00",
+        "airline": "US-Bangla",
+        "flightNumber": "342",
+        "segmentCodeRef": "SVRfTmV3fElCRFhCNk18LTQyMDQ1",
+        "details": [
+         {
+          "origin": "DXB",
+          "originName": null,
+          "originTerminal": "1",
+          "destination": "DAC",
+          "destinationName": null,
+          "destinationTerminal": "1",
+          "departure": "2025-07-17 02:25:00",
+          "arrival": "2025-07-17 09:15:00",
+          "flightTime": "4h 50m",
+          "travelTime": "4h 50m",
+          "equipment": "Boeing 737-800"
+         }
+        ],
+        "serviceClass": "Y",
+        "plane": [
+         "Boeing 737-800"
+        ],
+        "duration": [
+         "4h 50m"
+        ],
+        "techStops": [],
+        "bookingClass": "I",
+        "bookingCount": "",
+        "handBaggage": "7 KG",
+        "baggage": [
+         {
+          "units": "Kg",
+          "amount": 40,
+          "passengerTypeCode": "ADT"
+         },
+         {
+          "units": "Kg",
+          "amount": 40,
+          "passengerTypeCode": "CHD"
+         },
+         {
+          "units": "Kg",
+          "amount": 40,
+          "passengerTypeCode": "CNN"
+         },
+         {
+          "units": "Kg",
+          "amount": 10,
+          "passengerTypeCode": "INF"
+         }
+        ],
+        "fareBasisCode": "IBDXB6M",
+        "airlineCode": "BS",
+        "cabinClass": "Economy"
+       },
+       {
+        "from": "DAC",
+        "fromAirport": "Hazrat Shahjalal International Airport",
+        "to": "CGP",
+        "toAirport": "Shah Amanat International Airport",
+        "group": 1,
+        "departure": "2025-07-17 15:00:00",
+        "arrival": "2025-07-17 15:55:00",
+        "airline": "US-Bangla",
+        "flightNumber": "109",
+        "segmentCodeRef": "SVRfTmV3fElCRFhCNk18LTQyMDQ2",
+        "details": [
+         {
+          "origin": "DAC",
+          "originName": null,
+          "originTerminal": "D",
+          "destination": "CGP",
+          "destinationName": null,
+          "destinationTerminal": "D",
+          "departure": "2025-07-17 15:00:00",
+          "arrival": "2025-07-17 15:55:00",
+          "flightTime": "55m",
+          "travelTime": "55m",
+          "equipment": "ATR 72 - 600"
+         }
+        ],
+        "serviceClass": "Y",
+        "plane": [
+         "ATR 72 - 600"
+        ],
+        "duration": [
+         "55m"
+        ],
+        "techStops": [],
+        "bookingClass": "I",
+        "bookingCount": "",
+        "handBaggage": "7 KG",
+        "baggage": [
+         {
+          "units": "Kg",
+          "amount": 40,
+          "passengerTypeCode": "ADT"
+         },
+         {
+          "units": "Kg",
+          "amount": 40,
+          "passengerTypeCode": "CHD"
+         },
+         {
+          "units": "Kg",
+          "amount": 40,
+          "passengerTypeCode": "CNN"
+         },
+         {
+          "units": "Kg",
+          "amount": 10,
+          "passengerTypeCode": "INF"
+         }
+        ],
+        "fareBasisCode": "IBDXB6M",
+        "airlineCode": "BS",
+        "cabinClass": "Economy"
+       }
+      ],
+      "travelTime": null,
+      "otherCarrierCodes": null
+     }
+    ]
+   ],
+   "bookingComponents": [
+    {
+     "discountPrice": 0,
+     "totalPrice": 206393,
+     "basePrice": 154858,
+     "totalExtraServicePrice": 0,
+     "taxes": 50968,
+     "ait": 567,
+     "fareReference": "",
+     "agentAdditionalPrice": 0
+    }
+   ],
+   "passengerFares": {
+    "adt": {
+     "discountPrice": 0,
+     "ait": 148,
+     "totalPrice": 54525,
+     "basePrice": 41295,
+     "equivalentBasePrice": 41295,
+     "taxes": 13082,
+     "serviceCharge": 0,
+     "taxesBreakdown": [
+      {
+       "category": "YQ",
+       "amount": 100
+      },
+      {
+       "category": "ZR",
+       "amount": 125
+      },
+      {
+       "category": "UT",
+       "amount": 4000
+      },
+      {
+       "category": "P8",
+       "amount": 1087
+      },
+      {
+       "category": "E5",
+       "amount": 441
+      },
+      {
+       "category": "BD",
+       "amount": 500
+      },
+      {
+       "category": "OW",
+       "amount": 2500
+      },
+      {
+       "category": "P7",
+       "amount": 1087
+      },
+      {
+       "category": "TP",
+       "amount": 125
+      },
+      {
+       "category": "ZR",
+       "amount": 125
+      },
+      {
+       "category": "AE",
+       "amount": 1870
+      },
+      {
+       "category": "F6",
+       "amount": 1122
+      }
+     ],
+     "taxCommissionBreakdowns": [],
+     "fareType": 1
+    },
+    "cnn": {
+     "discountPrice": 0,
+     "ait": 117,
+     "totalPrice": 42171,
+     "basePrice": 30972,
+     "equivalentBasePrice": 30972,
+     "taxes": 11082,
+     "serviceCharge": 0,
+     "taxesBreakdown": [
+      {
+       "category": "YQ",
+       "amount": 100
+      },
+      {
+       "category": "ZR",
+       "amount": 125
+      },
+      {
+       "category": "P8",
+       "amount": 1087
+      },
+      {
+       "category": "E5",
+       "amount": 441
+      },
+      {
+       "category": "BD",
+       "amount": 500
+      },
+      {
+       "category": "OW",
+       "amount": 2500
+      },
+      {
+       "category": "UT",
+       "amount": 2000
+      },
+      {
+       "category": "P7",
+       "amount": 1087
+      },
+      {
+       "category": "TP",
+       "amount": 125
+      },
+      {
+       "category": "ZR",
+       "amount": 125
+      },
+      {
+       "category": "AE",
+       "amount": 1870
+      },
+      {
+       "category": "F6",
+       "amount": 1122
+      }
+     ],
+     "taxCommissionBreakdowns": [],
+     "fareType": 1
+    },
+    "inf": {
+     "discountPrice": 0,
+     "ait": 37,
+     "totalPrice": 13001,
+     "basePrice": 10324,
+     "equivalentBasePrice": 10324,
+     "taxes": 2640,
+     "serviceCharge": 0,
+     "taxesBreakdown": [
+      {
+       "category": "YQ",
+       "amount": 100
+      },
+      {
+       "category": "P8",
+       "amount": 1087
+      },
+      {
+       "category": "P7",
+       "amount": 1087
+      },
+      {
+       "category": "E5",
+       "amount": 366
+      }
+     ],
+     "taxCommissionBreakdowns": [],
+     "fareType": 1
+    },
+    "ins": null,
+    "chd": {
+     "discountPrice": 0,
+     "ait": 117,
+     "totalPrice": 42171,
+     "basePrice": 30972,
+     "equivalentBasePrice": 30972,
+     "taxes": 11082,
+     "serviceCharge": 0,
+     "taxesBreakdown": [
+      {
+       "category": "YQ",
+       "amount": 100
+      },
+      {
+       "category": "ZR",
+       "amount": 125
+      },
+      {
+       "category": "P8",
+       "amount": 1087
+      },
+      {
+       "category": "E5",
+       "amount": 441
+      },
+      {
+       "category": "BD",
+       "amount": 500
+      },
+      {
+       "category": "OW",
+       "amount": 2500
+      },
+      {
+       "category": "UT",
+       "amount": 2000
+      },
+      {
+       "category": "P7",
+       "amount": 1087
+      },
+      {
+       "category": "TP",
+       "amount": 125
+      },
+      {
+       "category": "ZR",
+       "amount": 125
+      },
+      {
+       "category": "AE",
+       "amount": 1870
+      },
+      {
+       "category": "F6",
+       "amount": 1122
+      }
+     ],
+     "taxCommissionBreakdowns": [],
+     "fareType": 1
+    }
+   },
+   "passengerCounts": {
+    "adt": 2,
+    "chd": 1,
+    "cnn": 1,
+    "inf": 1,
+    "ins": 0
+   },
+   "bookable": true,
+   "avlSrc": null,
+   "fareTag": null,
+   "hasExtraService": false,
+   "extraBaggageAllowedPTC": null,
+   "isCodeShared": false,
+   "commissionOnTaxes": [],
+   "brandedFares": null,
+   "rePriceForFareBreakDown": false,
+   "notes": []
+  },
+  "item2": {
+   "apiRef": 1,
+   "uniqueTransID": "FST638845499582763952",
+   "isSuccess": true,
+   "requestTime": "03-Jun-2025 06:21:29 PM",
+   "responseTime": "03-Jun-2025 06:21:34 PM",
+   "conversionTime": null,
+   "timeTicks": 638845716899862800,
+   "message": null,
+   "isMessageShow": false,
+   "ticketType": null
+  }
+ }
+}
