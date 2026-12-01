@@ -41,6 +41,23 @@ export interface SessionResult {
 }
 
 /**
+ * Absolute callback URL for the gateway. On a protected Vercel preview every
+ * request without the team's SSO cookie is 302'd to vercel.com — the gateway's
+ * cross-site POSTs and its server-to-server IPN never carry that cookie, so the
+ * form body is lost and the IPN never lands. When "Protection Bypass for
+ * Automation" is enabled, Vercel exposes VERCEL_AUTOMATION_BYPASS_SECRET and we
+ * pass it as the documented query parameter. Never on production.
+ */
+function callbackUrl(kind: "success" | "fail" | "cancel" | "ipn"): string {
+  const url = new URL(`/api/payments/sslcommerz/${kind}`, publicEnv.appUrl);
+  const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+  if (bypass && process.env.VERCEL_ENV !== "production") {
+    url.searchParams.set("x-vercel-protection-bypass", bypass);
+  }
+  return url.toString();
+}
+
+/**
  * Opens a payment session and returns the URL to send the guest to. The
  * callback URLs are absolute because SSLCommerz calls them from its own
  * servers, not from the browser.
@@ -53,17 +70,16 @@ export async function createSession(input: SessionInput): Promise<SessionResult>
     };
   }
 
-  const appUrl = publicEnv.appUrl;
   const body = new URLSearchParams({
     store_id: env.SSLCOMMERZ_STORE_ID,
     store_passwd: env.SSLCOMMERZ_STORE_PASSWORD,
     total_amount: String(input.amount),
     currency: input.currency,
     tran_id: input.tranId,
-    success_url: `${appUrl}/api/payments/sslcommerz/success`,
-    fail_url: `${appUrl}/api/payments/sslcommerz/fail`,
-    cancel_url: `${appUrl}/api/payments/sslcommerz/cancel`,
-    ipn_url: `${appUrl}/api/payments/sslcommerz/ipn`,
+    success_url: callbackUrl("success"),
+    fail_url: callbackUrl("fail"),
+    cancel_url: callbackUrl("cancel"),
+    ipn_url: callbackUrl("ipn"),
     cus_name: input.customerName,
     cus_email: input.customerEmail,
     cus_phone: input.customerPhone,

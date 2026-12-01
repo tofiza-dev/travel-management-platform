@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { publicEnv } from "@/lib/env";
 import { isFlightRef } from "@/lib/flights/booking-flow";
-import { readFields, settlePayment } from "../_settle";
+import { bookingPath, readFields, settlePayment } from "../_settle";
 
 /**
  * Where the gateway sends the guest's browser. Being here proves nothing —
@@ -13,15 +13,17 @@ export async function POST(request: Request) {
 
   // Flights: the confirmation page explains every outcome (ticketing, refund due…);
   // only a plain failure goes back to the payment page.
-  const flightTarget = result.ok || result.refunding
-    ? `/book/flight/${result.ref}/confirmation`
-    : `/book/flight/${result.ref ?? ""}/payment?error=${encodeURIComponent(result.reason ?? "Payment failed")}`;
+  const ref = result.ref ?? fields.value_a ?? "";
+  const flight = result.flight || isFlightRef(ref);
+  const reason = result.reason ?? "Payment failed";
 
-  const target = result.flight
-    ? flightTarget
+  const target = flight
+    ? result.ok || result.refunding
+      ? bookingPath("flight", ref, "confirmation")
+      : bookingPath("flight", ref, "payment", reason)
     : result.ok
-    ? `/book/hotel/${result.ref}/confirmation`
-    : `/book/hotel/${result.ref ?? ""}/review?error=${encodeURIComponent(result.reason ?? "Payment failed")}`;
+    ? bookingPath("hotel", ref, "confirmation")
+    : bookingPath("hotel", ref, "review", reason);
 
   return NextResponse.redirect(new URL(target, publicEnv.appUrl), 303);
 }
@@ -30,5 +32,5 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const ref = url.searchParams.get("value_a") ?? "";
   const kind = isFlightRef(ref) ? "flight" : "hotel";
-  return NextResponse.redirect(new URL(`/book/${kind}/${ref}/confirmation`, publicEnv.appUrl), 303);
+  return NextResponse.redirect(new URL(bookingPath(kind, ref, "confirmation"), publicEnv.appUrl), 303);
 }

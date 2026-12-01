@@ -136,6 +136,21 @@ export async function settlePayment(fields: Record<string, string>): Promise<Set
   return { ok: true, ref: booking.ref };
 }
 
+/**
+ * Where to send the browser back to. Without a booking ref there is no page to
+ * show (a `/book/hotel//review` URL is a 404), so fall back to the home page.
+ */
+export function bookingPath(
+  kind: "flight" | "hotel",
+  ref: string | undefined,
+  page: "payment" | "review" | "confirmation",
+  error?: string,
+): string {
+  if (!ref) return "/";
+  const path = `/book/${kind}/${encodeURIComponent(ref)}/${page}`;
+  return error ? `${path}?error=${encodeURIComponent(error)}` : path;
+}
+
 /** SSLCommerz posts urlencoded form bodies. */
 export async function readFields(request: Request): Promise<Record<string, string>> {
   try {
