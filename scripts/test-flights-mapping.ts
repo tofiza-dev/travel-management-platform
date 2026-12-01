@@ -8,10 +8,10 @@ import {
   isDomestic, mapBook, mapOffer, mapPnr, mapReprice, mapSearchData, mapTicket, mapTicketingReport,
   paxTypeForAge, toSupplierPassengers, toSupplierSearchBody,
 } from "@/lib/flights/mapping";
+import { classifyMessage, flatRefusal } from "@/lib/flights/supplier/client";
 import { RawBook, RawOffer, RawPnr, RawReprice, RawTicket, RawTicketingReport } from "@/lib/flights/supplier/raw";
 import { redact } from "@/lib/flights/supplier/redact";
 import { FixtureSupplier } from "@/lib/flights/supplier/fixtures";
-import { classifyMessage } from "@/lib/flights/supplier/client";
 import { addDaysISO, parseDeadline, parseDurationMinutes, todayInSupplierTz } from "@/lib/flights/time";
 import { hashRequest, normaliseRequest, parseSearchParams, validateSearchRequest } from "@/lib/flights/search";
 import { SupplierError, type BookPassenger, type FlightSearchRequest } from "@/lib/flights/types";
@@ -277,6 +277,15 @@ async function main() {
   const h2r = (suffix: string) => ({ uniqueTransID: f0.ref.uniqueTransID, itemCodeRef: bk2.itemCodeRef + suffix, priceCodeRef: bk2.priceCodeRef, bookingCodeRef: bk2.bookingCodeRef, pnr: bk2.pnr });
   check("#TICKETFAIL → upstream", (await code("", () => fx.issueTicket(h2r("#TICKETFAIL")))) === "upstream");
   check("cancel a held PNR → cancelled:true", (await fx.cancel(h2r(""))).cancelled === true);
+
+  // Live UAT sends `warnings: [null]` on a clean Book — it must still parse.
+  check("Book response with warnings:[null] parses", RawBook.safeParse({ pnr: "ABC123", bookingStatus: "Created", warnings: [null] }).success);
+
+  // The supplier's "one Book per search" refusal arrives flat (no item1/item2).
+  const flat = flatRefusal({ apiRef: 0, isSuccess: false, message: "M: You already have tried to Book with this TLL123 ID, Please Search again" });
+  check("flat isSuccess:false body is a refusal, not an unknown outcome", !!flat && flat.startsWith("You already"), flat ?? "null");
+  check("…classified as session_expired (search again)", classifyMessage(flat ?? "") === "session_expired");
+  check("a body without isSuccess:false is not a refusal", flatRefusal({ message: "hi" }) === null && flatRefusal(null) === null);
 
   console.log(failures ? `\n${failures} FAILED` : "\nAll flight mapping checks passed");
   process.exit(failures ? 1 : 0);

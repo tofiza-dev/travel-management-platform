@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "upload.wikimedia.org" },
       { protocol: "https", hostname: "logos-world.net" },
+      { protocol: "https", hostname: "hotelprimepark.com" },
     ],
   },
   serverExternalPackages: ["mongoose", "bcryptjs", "cloudinary", "nodemailer"],

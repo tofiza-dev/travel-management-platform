@@ -45,6 +45,7 @@ import {
   FlightBooking, generateFlightBookingRef,
   type IFlightBooking, type IFlightBookingTimelineEntry,
 } from "@/lib/models/FlightBooking";
+import { FlightSearch } from "@/lib/models/FlightSearch";
 import { Payment } from "@/lib/models/Payment";
 import { SupplierCallLog } from "@/lib/models/SupplierCallLog";
 import type { SessionUser } from "@/lib/auth/guards";
@@ -410,6 +411,8 @@ export async function startFlightBooking(input: {
 
   const found = await getOfferWithRef(input.offerId);
   if (!found) throw new FlightBookingError("search_expired");
+  // Another booking already used this search at the supplier — it cannot Book again.
+  if (found.searchBooked) throw new FlightBookingError("search_expired");
 
   const who = [
     ...(input.customerId ? [{ customerId: input.customerId }] : []),
@@ -558,6 +561,24 @@ export type HoldOutcome =
   | { ok: false; reason: "deadline_too_close" | "outcome_unknown" | "unavailable" | "supplier_error" | "search_expired"; message: string };
 
 /**
+ * The supplier allows one Book per search. Atomically claim the booking's
+ * search for this booking (idempotent for the same booking, so a retry is not
+ * refused by us). false ⇒ another booking already used it: the customer must
+ * search again. A search that no longer exists cannot be checked — allow it and
+ * let the supplier decide.
+ */
+async function claimSearchForBook(b: IFlightBooking): Promise<boolean> {
+  const sid = b.offer?.searchId;
+  if (!sid || !Types.ObjectId.isValid(sid) || !/^[a-f0-9]{24}$/i.test(sid)) return true;
+  const claimed = await FlightSearch.updateOne(
+    { _id: sid, $or: [{ bookedBy: null }, { bookedBy: b._id }] },
+    { $set: { bookedBy: b._id, bookedAt: new Date() } },
+  );
+  if (claimed.matchedCount > 0) return true;
+  return !(await FlightSearch.exists({ _id: sid }));
+}
+
+/**
  * Prepares payment. Hold-then-ticket fares: reprice if stale, then Book (PNR).
  * Direct-ticket fares: nothing is sent to the supplier; the fare is merely
  * reserved on our side. Idempotent — a second call returns the existing hold.
@@ -617,6 +638,10 @@ export async function holdOrPrepare(ref: string): Promise<HoldOutcome> {
     // Direct-ticket: nothing held at the supplier yet.
     if (!current.supplier.bookable) {
       if (!env.FLIGHTS_DIRECT_TICKET) return { ok: false, reason: "unavailable", message: DEFAULT_MESSAGES.unavailable };
+      if (!(await claimSearchForBook(current))) {
+        await releaseLease();
+        return { ok: false, reason: "search_expired", message: DEFAULT_MESSAGES.search_expired };
+      }
       const exp = new Date(Date.now() + settings.holdMinutes * MIN);
       const moved = await transition(current._id, "details_complete", "awaiting_payment", {
         set: { holdExpiresAt: exp },
@@ -626,7 +651,11 @@ export async function holdOrPrepare(ref: string): Promise<HoldOutcome> {
       return { ok: true, status: "awaiting_payment", holdExpiresAt: exp };
     }
 
-    // Hold-then-ticket: Book creates the PNR.
+    // Hold-then-ticket: Book creates the PNR. One Book per supplier search — claim it first.
+    if (!(await claimSearchForBook(current))) {
+      await releaseLease();
+      return { ok: false, reason: "search_expired", message: DEFAULT_MESSAGES.search_expired };
+    }
     let result;
     try {
       result = await supplier.book(

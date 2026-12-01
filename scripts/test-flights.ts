@@ -18,6 +18,7 @@ import {
   FlightBookingError, cancelFlightHold, flightPaid, holdOrPrepare, issueTickets, reconcileTicketing,
   saveFlightPassengers, startFlightBooking, startFlightPayment, sweepFlights, acceptPriceChange,
 } from "@/lib/flights/booking-flow";
+import { runSearch } from "@/lib/flights/search";
 import { setSupplierForTests } from "@/lib/flights/supplier";
 import { validatePassengers, validateContact, paxSlotsFor } from "@/lib/flights/validation";
 import {
@@ -160,8 +161,22 @@ const createdBookings: string[] = [];
 let searchId = "";
 const supplier = new FakeSupplier();
 
-async function newDraft(offerIndex = 0): Promise<string> {
-  const r = await startFlightBooking({ offerId: `${searchId}.${offerIndex}`, ip: `test-${Math.random()}` });
+/** The supplier allows one Book per search, so every booking gets a search of its own. */
+const extraSearches: string[] = [];
+async function cloneSearch(): Promise<string> {
+  const base = await FlightSearch.findById(searchId).select("+refs").lean();
+  const _id = new mongoose.Types.ObjectId();
+  await FlightSearch.create({
+    _id, requestHash: `test-${_id}`, request: base!.request,
+    offers: base!.offers.map((o) => ({ ...o, searchId: String(_id) })),
+    refs: base!.refs, filters: base!.filters, expiresAt: base!.expiresAt,
+  });
+  extraSearches.push(String(_id));
+  return String(_id);
+}
+async function newDraft(offerIndex = 0, onSearch?: string): Promise<string> {
+  const sid = onSearch ?? (await cloneSearch());
+  const r = await startFlightBooking({ offerId: `${sid}.${offerIndex}`, ip: `test-${Math.random()}` });
   createdBookings.push(r.ref);
   return r.ref;
 }
@@ -219,7 +234,7 @@ async function main() {
 
   const search = await FlightSearch.create({
     requestHash: `test-${Date.now()}`, request: REQUEST,
-    offers: [makeOffer(true), makeOffer(false), { ...makeOffer(true), bookable: false }],
+    offers: [makeOffer(true), makeOffer(false), { ...makeOffer(true), bookable: false }].map((o) => ({ ...o })),
     refs: [0, 1, 2].map((i) => ({ uniqueTransID: `UT-${Date.now()}-${i}`, itemCodeRef: `ICR-${i}`, segmentCodeRefs: [`SEG-${i}`] })),
     filters: { airlines: [], stops: [], minPrice: 0, maxPrice: 0 },
     expiresAt: new Date(Date.now() + 30 * MIN),
@@ -436,6 +451,41 @@ async function main() {
     b = (await waitFor(ref, (s) => s === "refunded"))!;
     check("direct-ticket Book failure → refunded automatically", b.status === "refunded" && refundCalls === 1 && !!b.refund, `status ${b.status}, refunds ${refundCalls}`);
 
+    // ── One Book per supplier search ──────────────────────────────────────
+    console.log("\nOne Book per supplier search");
+    reset();
+    {
+      // Two customers pick offers from the same cached search before either books.
+      const shared = await cloneSearch();
+      const refA = await newDraft(0, shared);
+      const refB = await newDraft(0, shared);
+      for (const r of [refA, refB]) {
+        const { passengers, contact } = valid(true);
+        await saveFlightPassengers(r, passengers, contact);
+      }
+      const first = await holdOrPrepare(refA);
+      check("first booking on a search holds", first.ok && supplier.calls.book === 1);
+      const second = await holdOrPrepare(refB);
+      check("second booking on the same search → search_expired, no supplier Book", !second.ok && second.reason === "search_expired" && supplier.calls.book === 1,
+        second.ok ? "" : second.reason);
+      check("…and its booking is still retryable (not flagged outcome_unknown)", !(await get(refB))!.needsAttention);
+      check("a later Select on the used search is refused up front", await expectError(
+        () => startFlightBooking({ offerId: `${shared}.0`, ip: "late-ip" }), "search_expired"));
+      check("the same booking may claim its own search again (retry)", (await holdOrPrepare(refA)).ok);
+
+      // A used search is never served from the cache.
+      const req = { ...REQUEST, routes: [{ origin: "DAC", destination: "ZYL", departureDate: DEPART }] };
+      supplier.calls = {};
+      const s1 = await runSearch(req);
+      await runSearch(req);
+      check("identical search is served from cache", supplier.calls.search === 1);
+      await FlightSearch.updateOne({ _id: s1.searchId }, { $set: { bookedBy: new mongoose.Types.ObjectId(), bookedAt: new Date() } });
+      await runSearch(req);
+      check("…but not once a booking has used it", supplier.calls.search === 2);
+      extraSearches.push(s1.searchId);
+      await FlightSearch.deleteMany({ requestHash: { $regex: /^[a-f0-9]{64}$/ }, "request.routes.0.destination": "ZYL" });
+    }
+
     console.log(failures === 0 ? "\n✓ all flight flow checks passed\n" : `\n✗ ${failures} check(s) failed\n`);
   } finally {
     // tidy up
@@ -444,7 +494,7 @@ async function main() {
     await SupplierCallLog.deleteMany({ flightBookingId: { $in: ids } });
     await EmailLog.deleteMany({ "relatedTo.entity": "FlightBooking", "relatedTo.id": { $in: ids.map(String) } });
     await FlightBooking.deleteMany({ _id: { $in: ids } });
-    await FlightSearch.deleteMany({ _id: searchId });
+    await FlightSearch.deleteMany({ _id: { $in: [searchId, ...extraSearches] } });
     await FlightMarkupRule.deleteMany({ _id: rule._id });
     setSupplierForTests(null);
     await mongoose.disconnect();

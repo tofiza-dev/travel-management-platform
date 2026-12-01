@@ -268,6 +268,8 @@ const TOKEN_RE = /\btoken\b/i;
 export function classifyMessage(message: string): SupplierErrorCode | null {
   const m = message.toLowerCase();
   if (/session/.test(m) && /(expire|invalid|timed? ?out|not found|no longer)/.test(m)) return "session_expired";
+  // Book on a search that was already booked against: only a fresh search helps.
+  if (/already (have )?tried to book/.test(m) || /please search again/.test(m)) return "session_expired";
   if (/(price|fare).*(chang|differ)/.test(m)) return "price_changed";
   if (/(time ?limit|deadline|auto.?releas|ticketing.*(elapsed|expired|passed))/.test(m)) return "deadline_passed";
   if (/(sold|no seat|not available|unavailable|no longer available|seat.*(not|no)|inventory|waitlist|no availability)/.test(m)) return "sold_out";
@@ -297,6 +299,14 @@ function item2Summary(json: unknown): { ok: boolean; message: string; item2?: Ra
   return { ok: false, message: msg?.trim() ?? "", item2: list[0], hasEnvelope: true };
 }
 
+/** The message of a flat `{ isSuccess: false, message }` body, or null. */
+export function flatRefusal(json: unknown): string | null {
+  if (!json || typeof json !== "object" || Array.isArray(json)) return null;
+  const o = json as Record<string, unknown>;
+  if (o.isSuccess !== false || typeof o.message !== "string") return null;
+  return o.message.replace(/^\s*M:\s*/i, "").trim() || null;
+}
+
 function needsRelogin(r: RawResponse, noEnvelope: boolean): boolean {
   if (r.status === 401) return true;
   if (noEnvelope) return false;
@@ -316,6 +326,10 @@ function interpret(spec: CallSpec, r: RawResponse): CallResult {
   const s = item2Summary(r.json);
   if (!s.hasEnvelope) {
     if (r.status >= 400) throw new SupplierError(classify(spec, r.status, ""), `Supplier returned HTTP ${r.status}`, meta0);
+    // Some refusals come back flat — `{ isSuccess:false, message }` with no item1/item2.
+    // An explicit isSuccess:false is the supplier saying no, not an unknown outcome.
+    const refusal = flatRefusal(r.json);
+    if (refusal) throw new SupplierError(classify(spec, r.status, refusal), refusal, meta0);
     // 2xx without an envelope: we cannot tell what happened.
     throw new SupplierError("unknown", "Unrecognised supplier response (no envelope)", meta0);
   }

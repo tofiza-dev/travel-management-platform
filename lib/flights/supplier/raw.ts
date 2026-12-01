@@ -10,6 +10,8 @@ const str = z.string().nullish();
 const num = z.number().nullish();
 const bool = z.boolean().nullish();
 const strArr = z.array(z.string()).nullish();
+/** The supplier sends `warnings: [null]` on a clean Book — tolerate null entries. */
+const warnArr = z.array(z.string().nullable()).nullish();
 
 // ─── Envelope ────────────────────────────────────────────────────────────────
 
@@ -202,7 +204,7 @@ export const RawBook = z.looseObject({
   uniqueTransID: str,
   ticketCodeRef: str,
   ticketInfoes: z.array(RawTicketInfo).nullish(),
-  warnings: strArr,
+  warnings: warnArr,
   message: str,
 });
 export type RawBook = z.infer<typeof RawBook>;
@@ -211,7 +213,7 @@ export const RawTicket = z.looseObject({
   pnr: str,
   ticketCodeRef: str,
   ticketInfoes: z.array(RawTicketInfo).nullish(),
-  warnings: strArr,
+  warnings: warnArr,
 });
 export type RawTicket = z.infer<typeof RawTicket>;
 
@@ -222,7 +224,7 @@ export const RawPnr = z.looseObject({
   lastTicketTime: str,
   status: str,
   remarks: str,
-  warnings: strArr,
+  warnings: warnArr,
 });
 export type RawPnr = z.infer<typeof RawPnr>;
 

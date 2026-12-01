@@ -14,6 +14,13 @@ export interface IFlightSearch {
   refs: SupplierOfferRef[]; // refs[i] belongs to offers[i]
   filters: SearchFilters;
   expiresAt: Date;
+  /**
+   * The supplier accepts ONE Book per search ("You already have tried to Book
+   * with this ID, please Search again"). The first booking to reach Book claims
+   * the search; a claimed search is never served from cache or booked again.
+   */
+  bookedBy: Types.ObjectId | null;
+  bookedAt: Date | null;
   createdAt: Date;
 }
 
@@ -29,6 +36,8 @@ const flightSearchSchema = new Schema<IFlightSearch>(
     refs: { type: Schema.Types.Mixed, default: () => [], select: false },
     filters: { type: Schema.Types.Mixed, required: true },
     expiresAt: { type: Date, required: true, index: { expireAfterSeconds: 0 } },
+    bookedBy: { type: Schema.Types.ObjectId, default: null },
+    bookedAt: { type: Date, default: null },
   },
   { timestamps: { createdAt: true, updatedAt: false }, minimize: false },
 );

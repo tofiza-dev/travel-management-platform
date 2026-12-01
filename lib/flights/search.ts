@@ -309,6 +309,8 @@ export async function runSearch(input: FlightSearchRequest): Promise<FlightSearc
     requestHash,
     createdAt: { $gte: new Date(now - SEARCH_REUSE_MINUTES * 60_000) },
     expiresAt: { $gt: new Date(now) },
+    // A search the supplier has already been asked to Book against cannot be booked again.
+    bookedBy: null,
   })
     .sort({ createdAt: -1 })
     .lean();
@@ -372,7 +374,7 @@ export async function getSearch(searchId: string): Promise<FlightSearchResult | 
 /** Server-side only: the offer plus its opaque supplier ref and the original request. */
 export async function getOfferWithRef(
   offerId: string,
-): Promise<{ offer: FlightOffer; ref: SupplierOfferRef; request: FlightSearchRequest } | null> {
+): Promise<{ offer: FlightOffer; ref: SupplierOfferRef; request: FlightSearchRequest; searchBooked: boolean } | null> {
   const m = /^([a-f0-9]{24})\.(\d{1,4})$/i.exec(offerId);
   if (!m) return null;
   await connectDB();
@@ -382,5 +384,5 @@ export async function getOfferWithRef(
   const offer = doc.offers[i];
   const ref = doc.refs?.[i];
   if (!offer || !ref) return null;
-  return { offer, ref, request: doc.request };
+  return { offer, ref, request: doc.request, searchBooked: doc.bookedBy != null };
 }
